@@ -62,5 +62,9 @@
 - `gh` portable téléchargé dans `tools\gh`, connexion device flow (`justbbcr`, puis scope `workflow`).
 - Dépôt public créé : `justbbcr/smooth-fusion` ; `git init` du dossier, README, LICENSE (GPL-3.0), `.gitignore`,
   `.gitattributes` (LF), workflow `.github/workflows/fusion-release.yml`, premier commit et push `main`.
-- Workflow en cours au moment d'écrire (run 52031658853). Switch `-Publish` ajouté à `maj-fusion.ps1`, AGENTS.md et
-  mémoire mis à jour.
+- Workflow run 52031658853 : **succès** (tests, compilation release MSVC, release publiée à 00:34) → Release
+  « Smooth 0.6.0 — Fusion » (`fusion-v0.6.0`) avec `smooth.exe` (3,96 Mo) et `fusion.patch`. Lien permanent
+  `https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe` testé (téléchargement OK, version
+  0.6.0 dans les propriétés du fichier). Switch `-Publish` ajouté à `maj-fusion.ps1` (messages OK), AGENTS.md et
+  mémoire mis à jour et poussés sans relancer de build (le workflow ne se déclenche que sur fusion.patch /
+  upstream-base.txt).

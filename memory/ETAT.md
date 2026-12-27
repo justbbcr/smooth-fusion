@@ -32,10 +32,12 @@
 - Compte GitHub connecté via `gh` (device flow) : `justbbcr`. `gh` portable : `tools\gh\bin\gh.exe`, `gh auth setup-git` fait.
 - Dépôt public créé : https://github.com/justbbcr/smooth-fusion (ce dossier est le dépôt git, branche `main`, remote
   `origin`). `.gitignore` exclut `smooth/`, `tools/mingw/`, `tools/gh/`, `updates/`, `.opencode/`.
-- Workflow `.github/workflows/fusion-release.yml` poussé (1er run : `52031658853`, déclenché par le push initial) :
-  clone upstream au tag de `upstream-base.txt`, applique `fusion.patch`, `cargo test`, build release, Release
-  `fusion-v0.6.0` avec `smooth.exe` + `fusion.patch`. Lien de téléchargement permanent :
+- Workflow `.github/workflows/fusion-release.yml` poussé (1er run `52031658853` : **succès**, 00:34) : clone upstream
+  au tag de `upstream-base.txt`, applique `fusion.patch`, `cargo test`, build release MSVC (icône + manifeste), Release
+  **« Smooth 0.6.0 — Fusion »** (`fusion-v0.6.0`, latest) publiée avec `smooth.exe` (3,96 Mo, ProductVersion 0.6.0) et
+  `fusion.patch`. Lien de téléchargement permanent vérifié (téléchargé 3,96 Mo) :
   https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe
+  Page Releases : https://github.com/justbbcr/smooth-fusion/releases
 - `tools\maj-fusion.ps1` : nouveau switch `-Publish` (commit + push `main` ; déclenche le workflow). À utiliser à
   chaque mise à jour après `-Finalize`/`-Apply` (ou `-Publish` seul).
 - README public rédigé (bouton de téléchargement, mode d'emploi, fonctionnement de la mise à jour).
