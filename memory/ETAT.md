@@ -77,3 +77,11 @@
   complet (PIDs 2664 + 19300 à 13:39:26).
 - `AGENTS.md` / `README.md` : sections « Reprendre sur une autre machine avec OpenCode » ; `.opencode/commands/maj-fusion.md`
   versionné dans le dépôt public.
+
+## 2026-12-27 22:45 — Portable (laptop, utilisateur Babacar)
+- Fusion `fusion-v0.6.0-r2` (sha `D317C5D0…`) installée dans `%LOCALAPPDATA%\Programs\Smooth\smooth.exe` (2 processus,
+  mode complet), raccourci menu Démarrer + entrée Applications installées + Run « Smooth » → copie installée.
+- Ancien `C:\Users\Babacar\Downloads\smooth.exe` (`fusion-v0.6.0`) supprimé.
+- Config `%LOCALAPPDATA%\Smooth\config.toml` : `updates = false`, `floating_panels = false` (défaut portable ; le fix
+  r2 centre le panneau fusionné dans ce cas).
+- Pas encore de clone de travail `smooth/`, ni `tools\gh`, ni `tools\mingw` sur le portable.

@@ -92,3 +92,15 @@
   `fusion-v0.6.0-r2` (exe sha `D317C5D0B4DC…`, 3,96 Mo). Copie installée de ce PC mise à jour via `--install` depuis r2.
 - Test réel du fix : `floating_panels = false` temporaire → touche Windows → panneau fusionné centré (415..1506 sur
   1920) ; puis `floating_panels = true` restauré et Smooth relancé (PIDs 2664 + 19300).
+
+## 2026-12-27 (22:45) — Installation sur le portable (laptop de Kam, utilisateur Babacar)
+- Dossier `smooth` cloné depuis `justbbcr/smooth-fusion` (il était vide) : dépôt public à jour (`48b2b59`, r2).
+- Sur le portable, l'ancien Smooth était `C:\Users\Babacar\Downloads\smooth.exe` (Release `fusion-v0.6.0` sans le fix
+  de centrage, sha `7307A71A…`), lancé en mode complet et relancé au démarrage par HKCU Run « Smooth » ; aucune copie
+  dans `Programs\Smooth`, ni raccourci, ni entrée Applications installées.
+- Téléchargé la Release `fusion-v0.6.0-r2` (sha `D317C5D0…`, vérifié), passé `updates = false` dans
+  `%LOCALAPPDATA%\Smooth\config.toml`, arrêté l'ancien (`--quit`), lancé `--install` → copie installée dans
+  `%LOCALAPPDATA%\Programs\Smooth\smooth.exe` (2 processus, fenêtre « Smooth » OK, pas de crash.txt), raccourci
+  `Smooth.lnk`, entrée Applications installées « Smooth 0.6.0 », Run « Smooth » pointant vers la copie installée.
+- Ancien `Downloads\smooth.exe` supprimé. Defender : actif, aucune menace signalée pour Smooth pour l'instant
+  (exclusion du dossier non vérifiable sans admin ; à ajouter via UAC si Defender supprime l'exe).
