@@ -71,8 +71,13 @@ cargo build --release --locked -p smooth-shell --manifest-path smooth\Cargo.toml
 
 ## Essayer / lancer
 
-- L'ancien Smooth officiel est `C:\Users\kamiz\Downloads\smooth.exe` (config partagée dans
-  `%LOCALAPPDATA%\Smooth\config.toml`).
+- **Copie installée sur ce PC** (depuis le 27/12/2026) : `%LOCALAPPDATA%\Programs\Smooth\smooth.exe` (exe de la Release
+  `fusion-v0.6.0`, installé par `--install` ; raccourci menu Démarrer + entrée « Smooth » dans Applications installées).
+  Config partagée : `%LOCALAPPDATA%\Smooth\config.toml` (`updates = false`). L'ancien Smooth officiel
+  `C:\Users\kamiz\Downloads\smooth.exe` (0.5.0) n'est plus lancé.
+- **Defender** : faux positif connu (comme l'officiel 0.5.0) — Defender supprime parfois `smooth.exe`. Ne pas désactiver
+  Defender : restaurer depuis *Historique des menaces* et ajouter une exclusion de dossier
+  (`%LOCALAPPDATA%\Programs\Smooth`, et le dossier de l'exe sur le portable).
 - Arrêter la copie en cours : `smooth.exe --quit` (attendre 1–2 s). Si la barre des tâches semble cassée :
   `smooth.exe --restore`.
 - Essai sans risque : `smooth\..\target\release\smooth.exe --try` (à côté de la barre Windows, ne prend aucune touche).
@@ -146,6 +151,10 @@ OpenCode `/maj-fusion`).
    `gh run list --repo justbbcr/smooth-fusion` puis `gh release view --repo justbbcr/smooth-fusion`). Résumer à Kam en
    français simple (ce qui a changé en amont, ce que tu as adapté, si le build/essai est OK, la nouvelle release et le
    lien de téléchargement `https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe`).
+6. **Mettre à jour la copie installée de ce PC** une fois la Release publiée : télécharger
+   `releases/latest/download/smooth.exe` dans un dossier temporaire et le lancer avec `--install` (il arrête l'ancienne
+   copie installée, se copie dans `%LOCALAPPDATA%\Programs\Smooth\smooth.exe`, met à jour le raccourci et l'entrée
+   Applications installées, puis se relance). Vérifier que le processus tourne bien depuis `Programs\Smooth`.
 
 ## Pièges connus
 

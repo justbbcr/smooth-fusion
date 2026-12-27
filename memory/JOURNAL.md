@@ -68,3 +68,13 @@
   0.6.0 dans les propriétés du fichier). Switch `-Publish` ajouté à `maj-fusion.ps1` (messages OK), AGENTS.md et
   mémoire mis à jour et poussés sans relancer de build (le workflow ne se déclenche que sur fusion.patch /
   upstream-base.txt).
+
+## 2026-12-27 (13:25) — Installation de la fusion sur le PC de Kam
+- Kam signale que « la fusion n'est pas installée ici » : en effet, l'ancien Smooth officiel 0.5.0
+  (`Downloads\smooth.exe`) tournait depuis 13:11 (lancé par explorer, aucune trace de démarrage auto).
+- Téléchargement de l'exe de la Release `fusion-v0.6.0` et lancement avec `--install` → installé dans
+  `%LOCALAPPDATA%\Programs\Smooth\smooth.exe` (raccourci + entrée Applications installées).
+- Windows Defender a supprimé l'exe (faux positif) ; Kam l'a restauré depuis l'historique des menaces. Explication donnée :
+  ajouter une exclusion de dossier (pas désactiver Defender).
+- Copie installée relancée à 13:25:26, 2 processus actifs depuis `Programs\Smooth`, barre des tâches masquée, aucun crash.
+  AGENTS.md et mémoire mis à jour (copie installée, note Defender, étape 6 de mise à jour de la copie installée).

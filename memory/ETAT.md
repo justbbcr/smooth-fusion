@@ -41,3 +41,15 @@
 - `tools\maj-fusion.ps1` : nouveau switch `-Publish` (commit + push `main` ; déclenche le workflow). À utiliser à
   chaque mise à jour après `-Finalize`/`-Apply` (ou `-Publish` seul).
 - README public rédigé (bouton de téléchargement, mode d'emploi, fonctionnement de la mise à jour).
+
+## 2026-12-27 13:25 — Copie installée sur ce PC
+- Au démarrage de Windows (13:11), c'est l'ancien officiel `C:\Users\kamiz\Downloads\smooth.exe` (0.5.0) qui tournait
+  (lancé par explorer.exe à 13:11:53, ~50 s après le bureau) : aucune entrée de démarrage automatique trouvée (ni Run
+  HKCU/HKLM, ni dossier Démarrage, ni tâche planifiée) — probablement relancé à la main ou rouvert par Windows.
+- Fusion installée proprement : exe de la Release `fusion-v0.6.0` (3,96 Mo) lancé avec `--install` → copie dans
+  `%LOCALAPPDATA%\Programs\Smooth\smooth.exe`, raccourci menu Démarrer `Smooth.lnk`, entrée Applications installées
+  « Smooth 0.6.0 » (UninstallString `...\smooth.exe --uninstall`).
+- **Defender a supprimé l'exe installé (faux positif, comme l'officiel 0.5.0) ; Kam l'a restauré depuis l'historique.**
+  Exclusion de dossier recommandée (non ajoutée par l'IA : nécessite UAC) : `%LOCALAPPDATA%\Programs\Smooth`.
+- Copie installée relancée à 13:25:26 : 2 processus `Programs\Smooth\smooth.exe` (PIDs 3512 + 3908), barre des tâches
+  masquée, pas de crash.txt. Ancien fichier `C:\Users\kamiz\Downloads\smooth.exe` toujours présent (non lancé).
