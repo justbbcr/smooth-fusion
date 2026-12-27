@@ -1,0 +1,242 @@
+diff --git a/crates/shell/src/app.rs b/crates/shell/src/app.rs
+index 208c439..acb65ec 100644
+--- a/crates/shell/src/app.rs
++++ b/crates/shell/src/app.rs
+@@ -510,7 +510,7 @@ impl App {
+             self.cancel(Tick::Stats);
+         }
+         // The second hand: a running timer, or a song that is being looked at.
+-        let home = self.shown.panel.as_ref().is_some_and(|p| p.what == What::Home);
++        let home = self.shown.panel.as_ref().is_some_and(|p| matches!(p.what, What::Home | What::Start));
+         let playing = self.st.track.as_ref().is_some_and(|t| t.playing);
+         let running = self.st.timer.as_ref().filter(|t| t.paused.is_none()).map(|t| t.left());
+         if let Some(left) = running {
+@@ -556,7 +556,7 @@ impl App {
+                 if self.st.timer.as_ref().is_some_and(|t| t.paused.is_none() && t.left().is_zero()) {
+                     self.timer_done();
+                 }
+-                self.dirty |= topic::TIMER | if self.shown.panel.as_ref().is_some_and(|p| p.what == What::Home) { topic::MEDIA } else { 0 };
++                self.dirty |= topic::TIMER | if self.shown.panel.as_ref().is_some_and(|p| matches!(p.what, What::Home | What::Start)) { topic::MEDIA } else { 0 };
+             }
+             Tick::Stats => {
+                 let widget = match self.shown.panel.as_ref().map(|p| &p.what) {
+@@ -1696,6 +1696,8 @@ impl App {
+         let _ = self.to.audio.send(audio::Cmd::Watch(watch));
+         match w {
+             What::Start => {
++                self.st.day = self.st.today();
++                self.st.now = util::local_now();
+                 self.st.drafts.insert(Field::Search, TextBox::default());
+                 (self.st.results, self.st.selected) = (vec![], 0);
+                 self.set_field(Some(Field::Search));
+diff --git a/crates/shell/src/overlay.rs b/crates/shell/src/overlay.rs
+index af5b852..3fe21d4 100644
+--- a/crates/shell/src/overlay.rs
++++ b/crates/shell/src/overlay.rs
+@@ -64,6 +64,15 @@ pub fn panel_owner(w: &What) -> Option<Island> {
+ pub fn in_the_middle(w: &What) -> bool {
+     matches!(w, What::Settings(_) | What::Welcome(_) | What::Switcher)
+ }
++/// Where a floating panel takes its anchor from. The fused Start and Home panel sits in the middle of the
++/// screen, not over the Start button; every other panel keeps opening over what it belongs to.
++pub fn floating_from(st: &State, ctx: Ctx, w: &What, from: Rect) -> Rect {
++    if matches!(w, What::Start) && views::start::fused(st, ctx) {
++        rect(ctx.w / 2.0, 0.0, 0.0, 0.0)
++    } else {
++        from
++    }
++}
+ 
+ /// How much of the bar a screen shows.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -414,7 +423,8 @@ impl Overlay {
+                 What::Menu(_) => layout::at(st, cx.ctx, p.from.x, p.from.y, s),
+                 // Magnified apps reach above the bar.
+                 What::Tip(_) => layout::above(st, cx.ctx, p.from, s, if apps.is_some_and(|a| a.contains(p.from.cx(), p.from.cy())) { 19.0 } else { 9.0 }),
+-                w if st.cfg.bar.floating_panels && panel_owner(w).is_some() => layout::popover(st, cx.ctx, p.from, s),
++                // The fused Start and Home panel opens in the middle of the screen, not over the Start button.
++                w if st.cfg.bar.floating_panels && panel_owner(w).is_some() => layout::popover(st, cx.ctx, floating_from(st, cx.ctx, w, p.from), s),
+                 _ => layout::above(st, cx.ctx, p.from, s, 10.0),
+             }
+         };
+@@ -999,6 +1009,26 @@ mod tests {
+         }
+     }
+     #[test]
++    fn fused_start_opens_centered() {
++        let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
++        let mut st = State::new(Default::default(), look);
++        st.cfg.bar.floating_panels = true;
++        let ctx = Ctx { apps: 0, monitor: 0, w: 1920.0, h: 1080.0 };
++        let button = rect(780.0, 1020.0, 36.0, 32.0);
++        let size = (views::start::WIDTH + views::home::W, 700.0);
++        let r = layout::popover(&st, ctx, floating_from(&st, ctx, &What::Start, button), size);
++        assert_eq!(r.cx(), ctx.w / 2.0);
++        assert_eq!(r.w, size.0);
++        // Home alone keeps opening over its own island.
++        let pill = rect(660.0, 1020.0, 120.0, 32.0);
++        let home = (views::home::W, 700.0);
++        let r = layout::popover(&st, ctx, floating_from(&st, ctx, &What::Home, pill), home);
++        assert_eq!(r.cx(), pill.cx());
++        // While searching, Start goes back to the Start button like before.
++        st.drafts.insert(Field::Search, smooth_core::edit::TextBox::new("no"));
++        assert_eq!(floating_from(&st, ctx, &What::Start, button), button);
++    }
++    #[test]
+     fn the_bar_leaves_only_when_nobody_needs_it() {
+         let away = Scene { away: true, ..Default::default() };
+         assert_eq!(Side::of(Scene { news: true, middle: true, ..Default::default() }), Side::Here);
+diff --git a/crates/shell/src/views/home.rs b/crates/shell/src/views/home.rs
+index a5a2f0a..404b20b 100644
+--- a/crates/shell/src/views/home.rs
++++ b/crates/shell/src/views/home.rs
+@@ -8,7 +8,7 @@ use smooth_core::i18n::{capital, long_date, tr, weekday_short};
+ use smooth_core::stash::StashKind;
+ use smooth_core::{rect, Rect};
+ 
+-const W: f32 = 456.0;
++pub const W: f32 = 456.0;
+ const PAD: f32 = 18.0;
+ const LIST: f32 = 186.0;
+ 
+@@ -57,9 +57,15 @@ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
+ }
+ 
+ pub fn draw(ui: &mut Ui) {
++    let area = ui.p.area();
++    draw_in(ui, area, true);
++}
++
++/// `scroll` is false beside Start, whose list is the one that scrolls.
++pub fn draw_in(ui: &mut Ui, area: Rect, scroll: bool) {
+     let (st, c) = (ui.st, ui.c);
+     let h = &st.cfg.home;
+-    let mut a = ui.p.area().inset(PAD, PAD);
++    let mut a = area.inset(PAD, PAD);
+     let mut head = a.cut_top(50.0);
+     a.cut_top(12.0);
+     let set = head.cut_right(36.0);
+@@ -120,7 +126,13 @@ pub fn draw(ui: &mut Ui) {
+             }
+         } else {
+             let extra = if on == Tab::Todo { 0.0 } else { 34.0 };
+-            ui.out.body = Some((list, rows as f32 * row_height(on) + extra));
++            if scroll {
++                ui.out.body = Some((list, rows as f32 * row_height(on) + extra));
++            } else {
++                // No scrolling here: only what fits.
++                let fit = ((list.h - extra) / row_height(on)).floor().max(0.0) as usize;
++                body_in(ui, list, fit);
++            }
+         }
+     }
+     if h.calendar {
+@@ -279,13 +291,17 @@ pub fn ago(st: &State, utc: i64) -> String {
+ }
+ 
+ pub fn body(ui: &mut Ui) {
++    let area = ui.p.area();
++    body_in(ui, area, usize::MAX);
++}
++
++fn body_in(ui: &mut Ui, mut a: Rect, max: usize) {
+     let (st, c) = (ui.st, ui.c);
+     let Some(t) = tab(st) else { return };
+-    let mut a = ui.p.area();
+     let h = row_height(t);
+     match t {
+         Tab::Stash => {
+-            for i in &st.stash.items {
++            for i in st.stash.items.iter().take(max) {
+                 let mut r = a.cut_top(h);
+                 let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
+                 let title = super::clips::title(i);
+@@ -314,7 +330,7 @@ pub fn body(ui: &mut Ui) {
+             ui.button(clear, None, tr("Clear everything"), Kind::Quiet, Act::StashClear);
+         }
+         Tab::Todo => {
+-            for (i, t) in st.todos.iter().enumerate() {
++            for (i, t) in st.todos.iter().enumerate().take(max) {
+                 let mut r = a.cut_top(h);
+                 let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
+                 let s = ui.spot(hit, &t.text, 10.0, Act::TodoDone(i));
+@@ -333,7 +349,7 @@ pub fn body(ui: &mut Ui) {
+             }
+         }
+         Tab::Notes => {
+-            for n in &st.notes {
++            for n in st.notes.iter().take(max) {
+                 let mut r = a.cut_top(h);
+                 let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
+                 ui.spot(hit, &format!("{}: {}. {}", n.app, n.title, n.body), 12.0, Act::NoteOpen(n.id));
+diff --git a/crates/shell/src/views/mod.rs b/crates/shell/src/views/mod.rs
+index d71bb3c..927e44f 100644
+--- a/crates/shell/src/views/mod.rs
++++ b/crates/shell/src/views/mod.rs
+@@ -86,7 +86,7 @@ pub fn topics(w: &What) -> u32 {
+         What::Island(I::Wallpaper) | What::Widget(I::Wallpaper) => WALL | ICONS,
+         What::Widget(_) => VIEW,
+         What::Home => MEDIA | TIMER | NOTES | ICONS | AGENDA | CLOCK | LISTS | EDIT | VIEW | UPDATE,
+-        What::Start => SEARCH | ICONS | APPS | EDIT | VIEW,
++        What::Start => SEARCH | ICONS | APPS | EDIT | VIEW | MEDIA | TIMER | NOTES | AGENDA | CLOCK | LISTS | UPDATE,
+         What::Code => PILL | VIEW,
+         What::Clips => LISTS | ICONS | EDIT | VIEW | CLOCK,
+         What::Shot => PILL | LISTS | ICONS | VIEW,
+@@ -146,7 +146,7 @@ pub fn key(st: &State, w: &What) -> Key {
+         What::Home => ("home".into(), format!("{:?}", st.tab)),
+         What::Clips => ("clips".into(), format!("{:?}", st.sort)),
+         // The results are chrome, not a list, and the panel changes size: a page change.
+-        What::Start => (format!("start{}", st.draft(Field::Search).is_empty()), String::new()),
++        What::Start => (format!("start{}", st.draft(Field::Search).is_empty()), format!("{:?}", st.tab)),
+         What::Update => (format!("update{:?}", std::mem::discriminant(&st.update.stage)), String::new()),
+         What::Settings(p) => ("settings".into(), format!("{p:?}")),
+         w => (format!("{w:?}"), String::new()),
+diff --git a/crates/shell/src/views/start.rs b/crates/shell/src/views/start.rs
+index 9392ac0..1da1396 100644
+--- a/crates/shell/src/views/start.rs
++++ b/crates/shell/src/views/start.rs
+@@ -5,6 +5,9 @@ use smooth_core::i18n::tr;
+ use smooth_core::{rect, Rect};
+ 
+ const PAD: f32 = 18.0;
++pub const WIDTH: f32 = 640.0;
++/// Room for Start and the home panel side by side.
++const BOTH: f32 = WIDTH + super::home::W;
+ const COLS: usize = 6;
+ const TILE: f32 = 92.0;
+ pub const ROWS: usize = 7;
+@@ -31,6 +34,10 @@ fn listed(st: &State) -> &[smooth_platform::apps::App] {
+ fn searching(st: &State) -> bool {
+     !st.draft(Field::Search).trim().is_empty()
+ }
++/// Whether Start and Home are shown side by side: no search going on, and room for both columns.
++pub fn fused(st: &State, ctx: Ctx) -> bool {
++    !searching(st) && ctx.w - 24.0 >= BOTH
++}
+ 
+ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
+     if searching(st) {
+@@ -44,12 +51,21 @@ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
+     // Pins, recent files and the beginning of all apps, so that it is clear there is more below.
+     let apps = if listed(st).is_empty() { 0.0 } else { 34.0 + 2.4 * TILE };
+     let list = 30.0 + pins * TILE + if recent > 0.0 { 34.0 + recent * 48.0 } else { 0.0 } + apps;
+-    (640.0, (PAD + 48.0 + 12.0 + list + 10.0 + 40.0 + PAD).min(ctx.h - 24.0))
++    let h = (PAD + 48.0 + 12.0 + list + 10.0 + 40.0 + PAD).min(ctx.h - 24.0);
++    if fused(st, ctx) {
++        return (BOTH, h.max(super::home::size(st, ctx).1));
++    }
++    (WIDTH, h)
+ }
+ 
+ pub fn draw(ui: &mut Ui) {
+     let (st, c) = (ui.st, ui.c);
+-    let mut a = ui.p.area().inset(PAD, PAD);
++    let mut area = ui.p.area();
++    if !searching(st) && area.w >= BOTH - 1.0 {
++        let side = area.cut_right(super::home::W);
++        super::home::draw_in(ui, side, false);
++    }
++    let mut a = area.inset(PAD, PAD);
+     let top = a.cut_top(48.0);
+     ui.field(top, Field::Search, tr("Search apps, files and the web"), Some(g::SEARCH), 15.0);
+     a.cut_top(12.0);

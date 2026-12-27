@@ -1,0 +1,11 @@
+# Copie de travail de Smooth (clone upstream + builds)
+smooth/
+# Outils locaux (téléchargés, pas versionnés)
+tools/mingw/
+tools/gh/
+# Rapports et journaux générés
+updates/
+# Config OpenCode locale
+.opencode/
+*.tmp
+*.log

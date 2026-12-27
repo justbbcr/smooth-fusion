@@ -1,0 +1,29 @@
+# État au 2026-12-26 21:40
+
+- Base upstream : **`v0.6.0`** (sortie le 26/12/2026 ; détectée par la veille automatique à 21:20).
+- Branche `fusion` dans `smooth/` : commit unique `2c49b34 Fusion : Demarrer et Home dans un seul panneau` rebasé sur
+  `v0.6.0` (`f8599a8`). `fusion.patch` régénéré (5 fichiers : app.rs, overlay.rs, home.rs, mod.rs, start.rs ;
+  bar.rs intact). Seule adaptation au rebase : dans notre test `overlay::tests::fused_start_opens_centered`,
+  `SystemLook { polish: false }` → `language: "en"` (v0.6.0 a remplacé `polish` par `language`).
+- Tests : `cargo test --workspace --locked` → **OK, 274 passés, 0 échec** (`updates/build/tests.log`).
+- Build : **OK**, `smooth\target\release\smooth.exe` = 3,16 Mo, 26/12/2026 21:33:29.
+- Rendus v0.6.0 : `apercus/v0.6.0-start.png` (deux colonnes), `v0.6.0-home.png` (une colonne), `v0.6.0-search.png`.
+- Essai réel v0.6.0 en mode complet (21:35) : Windows + Smooth sont maintenant **en français** tout seuls (v0.6.0 gère
+  16 langues) : « Bonjour, Kam », « Épinglées », « Récents », « Réserve / À faire / Notifications », « Capture d'écran »…
+  - touche Windows → panneau fusionné ouvert, **centré** sur l'écran où est le pointeur (écran gauche 1920 : bord
+    gauche ~415, droit ~1505 → centre 960) ; deux colonnes correctes.
+  - frappe « no » → résultats seuls (Notes, Notion, Node.js, Novabench 5, Node.js command prompt, Samsung Notes,
+    Bloc-notes ; textes en français « Application », « Ouvrir », « Exécuter en tant qu'administrateur »…).
+  - 2 retours arrière → les deux colonnes reviennent ; touche Windows → fermeture.
+  - 1er essai de touche Win injectée sans effet juste après le lancement (pointeur déplacé entre-temps sur l'écran
+    gauche par Kam) ; 2e essai OK. Rien d'inquiétant.
+- État laissé : Smooth modifié v0.6.0 **en mode complet** (PIDs 12256 + 12412), `updates = false` et `win_key = true`
+  dans `%LOCALAPPDATA%\Smooth\config.toml`.
+- Environnement (changé pendant cette mise à jour) :
+  - `%TEMP%\opencode\mingw` avait été vidé → MinGW portable ré-extrait dans **`tools\mingw\mingw64\bin`** (durable).
+  - Seul `bin/` extrait → les pilotes `gcc/g++/c++/cpp` ont été déplacés dans `tools\mingw\mingw64\bin-disabled` pour
+    que rustc linke avec son `rust-lld` + CRT intégré (sinon erreurs `crt2.o`/`-lkernel32` introuvables).
+  - Disque C: presque plein → `smooth\target` est une **jonction** vers `E:\smooth-fusion-build\target` (E: ~30 Go
+    libres ; C: ~10 Go libres après nettoyage).
+  - Bug cosmétique corrigé dans `maj-fusion.ps1` (messages `-Tag` sans le tag).
+- Veille automatique : `aut_2b2cea71d001W4Dpj1ZUDp7CD6`, état `lastTag: v0.6.0`, prochaine vérif 22:19 (toutes les heures).

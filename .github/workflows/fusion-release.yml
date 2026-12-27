@@ -1,0 +1,94 @@
+name: fusion-release
+
+# À chaque mise à jour de la fusion (fusion.patch ou upstream-base.txt modifiés sur main),
+# compile Smooth + la fusion, lance les tests et publie une Release avec smooth.exe.
+on:
+  push:
+    branches: [main]
+    paths:
+      - fusion.patch
+      - upstream-base.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fusion-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire la version de base (upstream-base.txt)
+        id: base
+        shell: pwsh
+        run: |
+          $base = (Get-Content upstream-base.txt -TotalCount 1).Trim()
+          if ($base -notmatch '^v\d+\.\d+\.\d+$') { throw "upstream-base.txt invalide : $base" }
+          "tag=$base" >> $env:GITHUB_OUTPUT
+
+      - name: Récupérer Smooth et appliquer fusion.patch
+        shell: pwsh
+        run: |
+          $base = "${{ steps.base.outputs.tag }}"
+          git clone --depth 1 --branch $base https://github.com/fursonek/smooth.git smooth
+          git -C smooth apply --verbose "$PWD\fusion.patch"
+
+      - name: Version de Smooth
+        id: ver
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path smooth\Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if (-not $ver) { throw "version introuvable dans smooth\\Cargo.toml" }
+          "ver=$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Rust stable
+        shell: bash
+        run: rustup update stable --no-self-update && rustup default stable
+
+      - name: Tests
+        shell: bash
+        run: cargo test --workspace --locked --manifest-path smooth/Cargo.toml
+
+      - name: Compilation release
+        shell: bash
+        run: cargo build --release --locked -p smooth-shell --manifest-path smooth/Cargo.toml
+
+      - name: Préparer l'exécutable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item smooth\target\release\smooth.exe dist\smooth.exe
+          $v = (Get-Item dist\smooth.exe).VersionInfo
+          "Produit : $($v.ProductName) $($v.ProductVersion) — $([math]::Round((Get-Item dist\smooth.exe).Length/1MB,2)) Mo"
+
+      - name: Publier la Release GitHub
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $ver = "${{ steps.ver.outputs.ver }}"
+          $base = "${{ steps.base.outputs.tag }}"
+          $repo = "${{ github.repository }}"
+          # Ne jamais réécrire une release existante : on suffixe avec le numéro de run.
+          $tag = "fusion-v$ver"
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -eq 0) { $tag = "fusion-v$ver-r${{ github.run_number }}" }
+          $notes = @'
+          Version **${{ steps.ver.outputs.ver }}** de Smooth avec la fusion **Démarrer + Home dans un seul panneau** (basée sur Smooth ${{ steps.base.outputs.tag }}).
+
+          - `smooth.exe` : le programme à télécharger et lancer (ou remplacer l'ancien).
+          - `fusion.patch` : la modification appliquée à Smooth (source publique : https://github.com/fursonek/smooth au tag ${{ steps.base.outputs.tag }}).
+
+          **Fonctionnement** : le bouton Démarrer (grille ⊞) ou la touche Windows ouvre un seul panneau centré (Démarrer à gauche, Home à droite). La pilule Home ouvre Home seule, comme d'origine. Le reste de Smooth est inchangé.
+
+          **Installer** : fermer l'ancien Smooth (`smooth.exe --quit`), lancer le nouveau `smooth.exe`. Penser à couper les mises à jour automatiques de Smooth (*Settings → About*) pour garder la version fusionnée.
+          '@
+          gh release create $tag "dist/smooth.exe" "fusion.patch" --repo $repo --title "Smooth $ver — Fusion" --notes $notes --latest
+          if ($LASTEXITCODE -ne 0) { throw "gh release create a échoué ($LASTEXITCODE)" }
+          "Release publiée : https://github.com/$repo/releases/tag/$tag"

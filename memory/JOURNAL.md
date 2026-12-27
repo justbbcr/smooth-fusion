@@ -1,0 +1,57 @@
+# Journal (append-only)
+
+## 2026-12-26 — Essai de la fusion fournie par Kam
+- Décompression de `files.zip` (`PLAN_fusion_smooth.md`, `fusion.patch`) dans `smooth-fusion/`.
+- Installation de Rust 1.101.0 via rustup (hôte GNU, profil minimal) ; MinGW portable winlibs pour `dlltool`/`windres`.
+- Clone de `fursonek/smooth`, checkout `v0.5.0`, application propre de `fusion.patch`.
+- `cargo check`, `cargo test --workspace --locked` (171 OK) et `cargo build --release --locked -p smooth-shell` OK.
+- Rendu hors écran `--render start` : deux colonnes correctes ; `--render search` : résultats seuls.
+- Ancien Smooth arrêté (`--quit`), nouvelle version lancée en `--try` : clic sur le bloc central → panneau fusionné
+  avec les vraies données de Kam ; second clic → fermeture. Recherche clavier non envoyée (focus passé sur OpenCode,
+  Kam utilisait le PC).
+- Commit de la fusion sur la branche `fusion` ; `fusion.patch` régénéré à l'identique.
+
+## 2026-12-26 — Demande de Kam : gérer les mises à jour du dépôt distant
+- Création de `tools/maj-fusion.ps1` (diagnostic, `-Apply`, `-Finalize`, `-SkipBuild`) + `upstream-base.txt`.
+- Rapport type `updates/vX-rapport.md` : log, fichiers changés, impact sur nos 5 fichiers, diff amont, notes, simulation.
+- Testé en simulation : v0.6.1 propre → rebase auto + patch ; v0.6.2 en conflit sur `start.rs` → pause rebase,
+  résolution, `--continue`, `-Finalize` → base v0.6.2 + patch à jour.
+- Rédaction de `AGENTS.md`, `memory/`, commande `/maj-fusion`, veille automatique quotidienne.
+
+## 2026-12-26 (16:00) — Retour de Kam : fusion seulement pour Démarrer, panneau centré, Home inchangé
+- `bar.rs` remis comme en v0.5.0 ; `start.rs` gagne `fused()` + `WIDTH` pub ; `overlay.rs` gagne `floating_from()`
+  (ancre au centre de l'écran pour Start fusionné) ; `app.rs` garde l'ancrage Start → Apps de base.
+- Test unitaire `fused_start_opens_centered` ajouté (passe). `-Finalize` : tests OK, build OK (exe 2,66 Mo, 16:02).
+- Bug corrigé dans `tools/maj-fusion.ps1` : les lignes `Say` de `Invoke-Build` étaient capturées par le `if`, ce qui
+  masquait l'échec « Accès refusé » quand smooth.exe tournait encore ; passé en `Note` (Write-Host) + booléen testé.
+- Rendus mis à jour (`start`, `home`, `search`) dans `apercus/`. Nouvelle instance `--try` lancée (PID 13596) ;
+  clic réel pas encore refait (barre cachée derrière OpenCode/Firefox au moment du test).
+
+## 2026-12-26 (16:15) — Essai réel en mode complet (sans --try)
+- Instance `--try` arrêtée, exe lancé en mode complet : barre des tâches Windows masquée (tray invisible).
+- Touche Windows simulée : le panneau fusionné s'ouvre **centré** sur l'écran (secondaire), focus pris par Smooth.
+- Saisie « no » : résultats seuls ; effacement (2 retours arrière) : les deux colonnes reviennent ; Win : fermeture.
+- 1er essai de touche Win sans scan code extended : non détecté par le hook de Smooth ; avec scan code
+  (`MapVirtualKey`) + drapeau extended (KEYEVENTF_EXTENDEDKEY) : OK.
+- Laissé Smooth modifié en mode complet pour Kam.
+
+## 2026-12-26 (16:18) — Kam adopte la version modifiée
+- `updates = false` dans `%LOCALAPPDATA%\Smooth\config.toml` (Smooth arrêté, fichier modifié, relancé) pour éviter
+  qu'une mise à jour officielle écrase la version fusionnée.
+- Smooth modifié relancé en mode complet (PIDs 5652 + 19872).
+
+## 2026-12-26 (21:20-21:40) — Veille automatique : Smooth v0.6.0 détectée et fusion mise à jour
+- Message automatique reçu (tag `v0.6.0`). Diagnostic : 4 fichiers communs (app.rs, overlay.rs, home.rs, mod.rs),
+  start.rs non touché en amont ; merge-tree propre. Rapport : `updates/v0.6.0-rapport.md`.
+- `-Apply` : rebase propre. Échecs de build successifs, sans rapport avec le code :
+  1. `%TEMP%\opencode\mingw` avait disparu (dlltool introuvable) ;
+  2. disque C: plein (2,6 Go libres) → suppression de l'ancien `target\debug`, puis jonction `smooth\target` vers
+     `E:\smooth-fusion-build\target` ;
+  3. MinGW ré-extrait dans `tools\mingw\mingw64\bin` (seulement `bin/`) → gcc pilote utilisé par rustc mais sans ses
+     bibliothèques → déplacement des pilotes gcc dans `bin-disabled` → rustc linke avec rust-lld + CRT intégré.
+- Vraie erreur de code : notre test `fused_start_opens_centered` utilisait `polish: false` (supprimé en 0.6.0) →
+  remplacé par `language: "en"`. Commit amendé (`2c49b34`), `-Finalize` : **274 tests OK**, build OK (3,16 Mo).
+- Rendus v0.6.0 vérifiés (start deux colonnes, home une colonne, search résultats seuls).
+- Essai réel en mode complet : interface passée en français toute seule (0.6.0) ; touche Windows → panneau fusionné
+  centré ; « no » → résultats seuls ; effacer → deux colonnes ; touche Windows → fermeture. Smooth relancé en mode
+  complet (PIDs 12256 + 12412). Mémoire mise à jour.
