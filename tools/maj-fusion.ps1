@@ -17,13 +17,20 @@
         Apres resolution manuelle d'un conflit : met a jour upstream-base.txt,
         regenere fusion.patch, relance tests + compilation release.
 
-  Options : -SkipBuild (ne pas lancer cargo), -Repo <chemin du clone smooth>.
-  Sorties : 0 = OK / rien de neuf, 2 = conflit a resoudre, 3 = build/tests KO.
+  Options :
+    -SkipBuild   ne pas lancer cargo.
+    -Repo <path> chemin du clone smooth (defaut : ..\smooth).
+    -Publish     apres un -Apply / -Finalize reussi (ou seul) : commit et push du depot
+                 du projet vers GitHub (origin = justbbcr/smooth-fusion). Le workflow
+                 GitHub Actions "fusion-release" compile, teste et publie smooth.exe
+                 dans Releases automatiquement.
+  Sorties : 0 = OK / rien de neuf, 2 = conflit a resoudre, 3 = build/tests KO, 4 = publication KO.
   Tout est en ASCII pour Windows PowerShell 5.1.
 #>
 param(
     [switch]$Apply,
     [switch]$Finalize,
+    [switch]$Publish,
     [string]$Tag = '',
     [switch]$SkipBuild,
     [string]$Repo = ''
@@ -263,12 +270,51 @@ function Write-Report {
     return $out
 }
 
+function Publish-Fusion([string]$baseTag) {
+    # Commit + push du depot du projet (racine) vers GitHub. Le push declenche le workflow
+    # fusion-release qui compile, teste et cree la Release avec smooth.exe.
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        if (-not (Test-Path (Join-Path $root '.git'))) {
+            Say 'PUBLISH: pas de depot git a la racine du projet (git init + remote origin).'
+            return $false
+        }
+        # Le helper de credentials de gh doit etre trouvable pour git push.
+        $ghBin = Join-Path $root 'tools\gh\bin'
+        if (Test-Path (Join-Path $ghBin 'gh.exe')) { $env:Path = "$ghBin;$env:Path" }
+        & git -C $root add -A 2>&1 | Out-Null
+        $st = (& git -C $root status --porcelain 2>&1 | Out-String).Trim()
+        if ($st) {
+            & git -C $root commit -m "Fusion Smooth $baseTag" 2>&1 | Out-Null
+            if ($LASTEXITCODE -ne 0) { Say 'PUBLISH: git commit a echoue.'; return $false }
+        }
+        $br = (& git -C $root rev-parse --abbrev-ref HEAD 2>&1 | Out-String).Trim()
+        $remotes = (& git -C $root remote 2>&1 | Out-String).Trim()
+        if ($remotes -notmatch '(^|\s)origin(\s|$)') { Say 'PUBLISH: pas de remote origin dans le depot du projet.'; return $false }
+        & git -C $root push origin $br 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { Say 'PUBLISH: git push a echoue (verifier gh auth status / gh auth setup-git).'; return $false }
+        $url = (& git -C $root remote get-url origin 2>&1 | Out-String).Trim()
+        $url = ($url -replace '^git@github\.com:', 'https://github.com/') -replace '\.git$', ''
+        Say "PUBLISH: OK -> $url/actions (le workflow fusion-release compile, teste et publie la Release)"
+        Say "PUBLISH: telechargement direct quand c'est pret : $url/releases/latest/download/smooth.exe"
+        return $true
+    } finally {
+        $ErrorActionPreference = $old
+    }
+}
+
 # ------------------------------- debut -------------------------------
 
 $gitCheck = GitText @('rev-parse', '--is-inside-work-tree')
 if ($gitCheck.Code -ne 0 -or $gitCheck.Text -ne 'true') {
     Say "ERREUR: $Repo n'est pas un depot git."
     exit 1
+}
+
+if ($Publish -and -not $Apply -and -not $Finalize) {
+    $b = (Get-Content $baseFile -TotalCount 1).Trim()
+    if (Publish-Fusion $b) { exit 0 } else { exit 4 }
 }
 
 if ($Finalize) {
@@ -296,6 +342,9 @@ if ($Finalize) {
         }
     }
     Say "FINALIZE: OK (base = $newTag)"
+    if ($Publish) {
+        if (-not (Publish-Fusion $newTag)) { exit 4 }
+    }
     exit 0
 }
 
@@ -395,4 +444,7 @@ if (-not $SkipBuild) {
     }
 }
 Say "APPLY: OK, la fusion est a jour sur $latest"
+if ($Publish) {
+    if (-not (Publish-Fusion $latest)) { exit 4 }
+}
 exit 0

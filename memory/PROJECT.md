@@ -27,6 +27,17 @@ Démarrer restent ceux de la barre des tâches de base. La barre elle-même ne c
 `fusion.patch` = `git diff <upstream-base>..fusion` (base à jour : `v0.6.0` depuis le 26/12/2026 21:35 ; l'interface
 est traduite automatiquement en français par Smooth 0.6.0, sans rien changer à la fusion).
 
+## Dépôt public et Releases (depuis le 27/12/2026)
+- Dépôt : https://github.com/justbbcr/smooth-fusion (public, branche `main`, ce dossier est le dépôt git ; `smooth/`,
+  `tools/mingw/`, `tools/gh/`, `updates/`, `.opencode/` ignorés).
+- Release auto : `.github/workflows/fusion-release.yml` — sur changement de `fusion.patch` ou `upstream-base.txt` sur
+  `main` (ou lancement manuel), GitHub Actions (windows-latest, MSVC) clone `fursonek/smooth` au tag de
+  `upstream-base.txt`, applique `fusion.patch`, teste, compile et publie une Release `fusion-v<version>` avec
+  `smooth.exe` et `fusion.patch`. Téléchargement direct permanent :
+  https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe
+- Publication locale : `tools\maj-fusion.ps1 -Publish` (ou `-Finalize … -Publish` / `-Apply -Publish`) commit et pousse
+  `main` ; `gh` portable dans `tools\gh\bin\gh.exe` (compte `justbbcr`).
+
 ## Suivi des mises à jour upstream
 - `upstream-base.txt` : tag de base courant.
 - `tools/maj-fusion.ps1` : diagnostic / `-Apply` / `-Finalize` (fetch, rapport, rebase, patch, tests, build).

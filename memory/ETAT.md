@@ -27,3 +27,15 @@
     libres ; C: ~10 Go libres après nettoyage).
   - Bug cosmétique corrigé dans `maj-fusion.ps1` (messages `-Tag` sans le tag).
 - Veille automatique : `aut_2b2cea71d001W4Dpj1ZUDp7CD6`, état `lastTag: v0.6.0`, prochaine vérif 22:19 (toutes les heures).
+
+## 2026-12-27 00:30 — Dépôt GitHub public + release automatique
+- Compte GitHub connecté via `gh` (device flow) : `justbbcr`. `gh` portable : `tools\gh\bin\gh.exe`, `gh auth setup-git` fait.
+- Dépôt public créé : https://github.com/justbbcr/smooth-fusion (ce dossier est le dépôt git, branche `main`, remote
+  `origin`). `.gitignore` exclut `smooth/`, `tools/mingw/`, `tools/gh/`, `updates/`, `.opencode/`.
+- Workflow `.github/workflows/fusion-release.yml` poussé (1er run : `52031658853`, déclenché par le push initial) :
+  clone upstream au tag de `upstream-base.txt`, applique `fusion.patch`, `cargo test`, build release, Release
+  `fusion-v0.6.0` avec `smooth.exe` + `fusion.patch`. Lien de téléchargement permanent :
+  https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe
+- `tools\maj-fusion.ps1` : nouveau switch `-Publish` (commit + push `main` ; déclenche le workflow). À utiliser à
+  chaque mise à jour après `-Finalize`/`-Apply` (ou `-Publish` seul).
+- README public rédigé (bouton de téléchargement, mode d'emploi, fonctionnement de la mise à jour).

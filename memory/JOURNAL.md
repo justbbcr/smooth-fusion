@@ -55,3 +55,12 @@
 - Essai réel en mode complet : interface passée en français toute seule (0.6.0) ; touche Windows → panneau fusionné
   centré ; « no » → résultats seuls ; effacer → deux colonnes ; touche Windows → fermeture. Smooth relancé en mode
   complet (PIDs 12256 + 12412). Mémoire mise à jour.
+
+## 2026-12-27 (00:30) — Dépôt GitHub public et Releases automatiques pour Kam
+- Demande de Kam : un dépôt GitHub qui se met à jour à chaque mise à jour de la fusion, avec le `.exe` téléchargeable
+  directement dans Releases depuis son PC portable (sans compiler).
+- `gh` portable téléchargé dans `tools\gh`, connexion device flow (`justbbcr`, puis scope `workflow`).
+- Dépôt public créé : `justbbcr/smooth-fusion` ; `git init` du dossier, README, LICENSE (GPL-3.0), `.gitignore`,
+  `.gitattributes` (LF), workflow `.github/workflows/fusion-release.yml`, premier commit et push `main`.
+- Workflow en cours au moment d'écrire (run 52031658853). Switch `-Publish` ajouté à `maj-fusion.ps1`, AGENTS.md et
+  mémoire mis à jour.

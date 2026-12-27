@@ -44,3 +44,13 @@ musique / date) doit refaire comme de base, et le panneau fusionné doit s'ouvri
   `bin-disabled` pour forcer le linkage rust-lld + CRT intégré (pas de place pour le reste de la toolchain).
 - `smooth\target` déplacé sur E: via jonction (`E:\smooth-fusion-build\target`) car C: n'a presque plus d'espace
   (C: était à 2,6 Go libres, les builds debug échouaient en « Espace insuffisant »).
+
+## 2026-12-27 — Dépôt GitHub public `justbbcr/smooth-fusion` + release automatique
+- Le dossier `smooth-fusion/` devient le dépôt git public (branche `main`) ; le clone upstream `smooth/` reste ignoré.
+- La compilation/publication est déléguée à GitHub Actions (`fusion-release.yml`) : déclenché par les changements de
+  `fusion.patch`/`upstream-base.txt` sur `main`, il clone upstream au tag de base, applique le patch, teste, compile
+  (MSVC, donc icône + manifeste) et crée la Release avec `smooth.exe` + `fusion.patch`. Lien permanent :
+  `https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe`.
+- On ne réécrit jamais une release : si le tag `fusion-v<version>` existe déjà, le workflow crée `fusion-v<version>-r<run>`.
+- `tools\maj-fusion.ps1 -Publish` fait le commit + push local ; pas de force push, l'historique de `main` ne fait
+  qu'avancer (les réécritures de la branche `fusion` restent locales dans le clone `smooth/`).

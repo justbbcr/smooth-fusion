@@ -8,6 +8,23 @@ Démarrer restent ceux de la barre des tâches de base (`start_pins` / `taskbar_
 
 Répondre à Kam **en français, avec des mots simples**.
 
+## Dépôt public et Releases
+
+- Ce dossier (`smooth-fusion/`) est un dépôt git public : **https://github.com/justbbcr/smooth-fusion**, branche `main`,
+  remote `origin` (git). Il contient `fusion.patch`, `upstream-base.txt`, le README, les outils et le workflow.
+  - `smooth/`, `tools/mingw/`, `tools/gh/`, `updates/`, `.opencode/` sont ignorés par git (`.gitignore`).
+- **Release automatique** : `.github/workflows/fusion-release.yml` se déclenche quand `fusion.patch` ou
+  `upstream-base.txt` changent sur `main` (ou à la main). GitHub Actions (windows-latest) clone `fursonek/smooth` au tag
+  de `upstream-base.txt`, applique `fusion.patch`, lance `cargo test`, compile l'exe, et crée une Release
+  `fusion-v<version>` avec `smooth.exe` et `fusion.patch`. Lien de téléchargement permanent pour Kam :
+  **https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe**
+- `gh` CLI portable : `tools\gh\bin\gh.exe` (compte `justbbcr`, déjà connecté). Pour un push manuel :
+  `$env:Path = "$PWD\tools\gh\bin;$env:Path"`.
+- **Publier après chaque mise à jour** : `powershell -NoProfile -ExecutionPolicy Bypass -File tools\maj-fusion.ps1 -Publish`
+  (ou ajouter `-Publish` à `-Finalize` / `-Apply`) → commit + `git push origin main` → le workflow construit et publie
+  la nouvelle release tout seul. Vérifier ensuite avec `gh run list --repo justbbcr/smooth-fusion` et prévenir Kam.
+  Ne jamais faire de `git push --force`.
+
 ## Arborescence
 
 - `smooth/` : clone git de `https://github.com/fursonek/smooth`.
@@ -123,8 +140,12 @@ OpenCode `/maj-fusion`).
    base) et `--render search` (résultats seuls). Si possible essai réel `--try` sur le PC de Kam : bouton Démarrer →
    panneau fusionné centré ; second clic → fermeture ; pilule Home → Home seule.
 5. **Mettre à jour la mémoire** : `PLAN_fusion_smooth.md` (état), `memory/ETAT.md`, `memory/JOURNAL.md` (ajout en fin,
-   ne pas réécrire le passé), `memory/DECISIONS.md` si un choix nouveau. Puis résumer à Kam en français simple
-   (ce qui a changé en amont, ce que tu as adapté, si le build/essai est OK, les limites restantes).
+   ne pas réécrire le passé), `memory/DECISIONS.md` si un choix nouveau. Puis **publier** :
+   `powershell -NoProfile -ExecutionPolicy Bypass -File tools\maj-fusion.ps1 -Publish` (commit + push `main` → le
+   workflow `fusion-release` compile avec MSVC, teste et crée la Release avec `smooth.exe` ; vérifier le run avec
+   `gh run list --repo justbbcr/smooth-fusion` puis `gh release view --repo justbbcr/smooth-fusion`). Résumer à Kam en
+   français simple (ce qui a changé en amont, ce que tu as adapté, si le build/essai est OK, la nouvelle release et le
+   lien de téléchargement `https://github.com/justbbcr/smooth-fusion/releases/latest/download/smooth.exe`).
 
 ## Pièges connus
 
