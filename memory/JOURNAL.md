@@ -88,5 +88,7 @@
 - Diagnostic : config neuve = `floating_panels = false` → panneau accroché à la pilule, décalé. Fix `grown_island` +
   `rect_of` dans `overlay.rs` (la fusion flotte centrée même sans panneaux flottants) ; test 1366×768 ajouté.
 - `-Finalize` OK (275 tests, build OK), patch régénéré, `.opencode/commands/maj-fusion.md` versionné, README/AGENTS
-  complétés (reprise sur autre machine). Publication (`-Publish`) → workflow → nouvelle release, puis copie installée
-  de ce PC mise à jour avec `--install`.
+  complétés (reprise sur autre machine). Publication (`-Publish`) → workflow run 52109008166 **succès** → Release
+  `fusion-v0.6.0-r2` (exe sha `D317C5D0B4DC…`, 3,96 Mo). Copie installée de ce PC mise à jour via `--install` depuis r2.
+- Test réel du fix : `floating_panels = false` temporaire → touche Windows → panneau fusionné centré (415..1506 sur
+  1920) ; puis `floating_panels = true` restauré et Smooth relancé (PIDs 2664 + 19300).

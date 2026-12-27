@@ -68,5 +68,12 @@
 - `-Finalize` : **275 tests OK**, build OK (exe 3,16 Mo, 13:31). Patch régénéré (même base `v0.6.0`).
 - Dépôt : `.opencode/commands/maj-fusion.md` désormais versionné (`.gitignore` ne l'ignore plus) ; README + AGENTS.md
   complétés (section « Reprendre sur une autre machine avec OpenCode », note centrage).
-- Nouvelle Release attendue via le workflow (`fusion-v0.6.0-r<run>` car `fusion-v0.6.0` existe) ; puis copie installée
-  de ce PC mise à jour avec `--install` depuis la nouvelle release.
+- Workflow run `52109008166` : **succès** → Release **`fusion-v0.6.0-r2`** (latest) publiée à 12:36 UTC avec le patch
+  corrigé (`smooth.exe` sha256 `D317C5D0B4DC…`, 3,96 Mo) ; `fusion.patch` et `fusion-v0.6.0` (ancienne) toujours là.
+- Copie installée de ce PC mise à jour via `--install` depuis la release r2 (exe 3,96 Mo, 13:36:37, même sha).
+- **Test réel du cas portable** sur ce PC : `floating_panels = false` temporairement dans la config, lancement de la
+  copie installée, touche Windows → panneau fusionné **centré** (bords ~415..1506 sur écran 1920 → centre 960), deux
+  colonnes, barre en place. `floating_panels = true` restauré ensuite (config de Kam inchangée), Smooth relancé en mode
+  complet (PIDs 2664 + 19300 à 13:39:26).
+- `AGENTS.md` / `README.md` : sections « Reprendre sur une autre machine avec OpenCode » ; `.opencode/commands/maj-fusion.md`
+  versionné dans le dépôt public.
