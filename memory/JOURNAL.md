@@ -78,3 +78,6 @@
   ajouter une exclusion de dossier (pas désactiver Defender).
 - Copie installée relancée à 13:25:26, 2 processus actifs depuis `Programs\Smooth`, barre des tâches masquée, aucun crash.
   AGENTS.md et mémoire mis à jour (copie installée, note Defender, étape 6 de mise à jour de la copie installée).
+- 13:30 : suppression de l'ancien `Downloads\smooth.exe` et ajout de l'exclusion Defender
+  `C:\Users\kamiz\AppData\Local\Programs\Smooth` (fenêtre UAC acceptée par Kam, commande élevée code 0, vérifié dans
+  `Get-MpPreference`). Defender n'est pas désactivé.

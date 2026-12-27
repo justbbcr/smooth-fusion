@@ -52,4 +52,6 @@
 - **Defender a supprimé l'exe installé (faux positif, comme l'officiel 0.5.0) ; Kam l'a restauré depuis l'historique.**
   Exclusion de dossier recommandée (non ajoutée par l'IA : nécessite UAC) : `%LOCALAPPDATA%\Programs\Smooth`.
 - Copie installée relancée à 13:25:26 : 2 processus `Programs\Smooth\smooth.exe` (PIDs 3512 + 3908), barre des tâches
-  masquée, pas de crash.txt. Ancien fichier `C:\Users\kamiz\Downloads\smooth.exe` toujours présent (non lancé).
+  masquée, pas de crash.txt.
+- 13:30 : `C:\Users\kamiz\Downloads\smooth.exe` (ancien officiel 0.5.0) **supprimé**. Exclusion Defender ajoutée via UAC :
+  `C:\Users\kamiz\AppData\Local\Programs\Smooth` figure dans `(Get-MpPreference).ExclusionPath` (Defender reste actif).
