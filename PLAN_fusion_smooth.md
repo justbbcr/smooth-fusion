@@ -54,6 +54,9 @@ automatique quotidienne.
 5. `overlay.rs`
    - `floating_from(st, ctx, what, from)` : pour `What::Start` quand `fused`, l'ancre devient le milieu de l'écran
      (`layout::popover` centre alors le panneau sur l'écran) ; tout le reste garde son ancre d'origine.
+   - `grown_island(st, ctx, what)` : pour `What::Start` quand `fused`, renvoie `None` → le panneau flotte centré même
+     avec `floating_panels = false` (valeur par défaut d'une config neuve, cas du portable). `rect_of` utilise
+     `layout::popover` centré pour Start fusionné quel que soit le réglage. Recherche et Home seule : comportement de base.
 6. `views/bar.rs` : **non modifié par la fusion** (identique à l'amont) : la pilule, la musique et le bloc date/heure ouvrent
    toujours Home seule ; seul le bouton Démarrer (grille ⊞, déjà `Act::Toggle(What::Start)` de base) ouvre Start,
    donc désormais le panneau fusionné. Le glisser d'un fichier sur le bloc ouvre toujours Home seul.

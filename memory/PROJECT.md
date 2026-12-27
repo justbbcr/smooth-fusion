@@ -20,7 +20,8 @@ Démarrer restent ceux de la barre des tâches de base. La barre elle-même ne c
 4. `crates/shell/src/app.rs` : rafraîchissement chaque seconde pour `Home | Start` ; `prepare(What::Start)` met à jour
    `st.day`/`st.now` (l'ancrage Start → Apps de base est conservé).
 5. `crates/shell/src/overlay.rs` : `floating_from()` centre horizontalement le panneau Start fusionné sur l'écran ;
-   Home et le reste gardent leur ancre d'origine.
+   `grown_island()` fait flotter Start fusionné même quand `floating_panels = false` (config neuve / portable), et
+   `rect_of` passe alors par `layout::popover` centré. Home seule et la recherche gardent leur ancre d'origine.
 6. `crates/shell/src/views/bar.rs` : **non modifié** (la 1re version le changeait, c'est annulé) : la pilule et le
    bloc date/heure ouvrent Home seule ; le bouton Démarrer ouvrait déjà `What::Start`.
 

@@ -30,10 +30,27 @@ index 208c439..acb65ec 100644
                  (self.st.results, self.st.selected) = (vec![], 0);
                  self.set_field(Some(Field::Search));
 diff --git a/crates/shell/src/overlay.rs b/crates/shell/src/overlay.rs
-index af5b852..3fe21d4 100644
+index af5b852..99e654f 100644
 --- a/crates/shell/src/overlay.rs
 +++ b/crates/shell/src/overlay.rs
-@@ -64,6 +64,15 @@ pub fn panel_owner(w: &What) -> Option<Island> {
+@@ -53,6 +53,16 @@ pub fn grows_from(st: &State, w: &What) -> Option<Island> {
+     }
+ }
+ 
++/// Which island actually grows into the open panel on this screen. The fused Start and Home panel
++/// always floats centered above the bar, even when floating panels are off (the default on a new config).
++pub fn grown_island(st: &State, ctx: Ctx, w: &What) -> Option<Island> {
++    if matches!(w, What::Start) && views::start::fused(st, ctx) {
++        None
++    } else {
++        grows_from(st, w)
++    }
++}
++
+ /// The island that normally expands, even when the panel is set to float.
+ pub fn panel_owner(w: &What) -> Option<Island> {
+     match w {
+@@ -64,6 +74,15 @@ pub fn panel_owner(w: &What) -> Option<Island> {
  pub fn in_the_middle(w: &What) -> bool {
      matches!(w, What::Settings(_) | What::Welcome(_) | What::Switcher)
  }
@@ -49,17 +66,29 @@ index af5b852..3fe21d4 100644
  
  /// How much of the bar a screen shows.
  #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-@@ -414,7 +423,8 @@ impl Overlay {
+@@ -320,7 +339,7 @@ impl Overlay {
+         let sh = self.gfx.shared.clone();
+         let mine = |p: &Option<Panel>| p.clone().filter(|p| p.monitor == self.m.id);
+         let (panel, menu, tip) = (mine(&shown.panel), mine(&shown.menu), mine(&shown.picker).or_else(|| mine(&shown.tip)));
+-        let grown = panel.as_ref().and_then(|p| Some((grows_from(st, &p.what)?, views::size(st, &sh, self.ctx, &p.what))));
++        let grown = panel.as_ref().and_then(|p| Some((grown_island(st, self.ctx, &p.what)?, views::size(st, &sh, self.ctx, &p.what))));
+         let mut places = layout::islands(st, &sh, &mut self.ctx, grown);
+         // Adding a pin changes the width of the whole bar. Keep the switches under the pointer.
+         if matches!(panel.as_ref().map(|p| &p.what), Some(What::Quick(Quick::Tray))) {
+@@ -414,7 +433,11 @@ impl Overlay {
                  What::Menu(_) => layout::at(st, cx.ctx, p.from.x, p.from.y, s),
                  // Magnified apps reach above the bar.
                  What::Tip(_) => layout::above(st, cx.ctx, p.from, s, if apps.is_some_and(|a| a.contains(p.from.cx(), p.from.cy())) { 19.0 } else { 9.0 }),
 -                w if st.cfg.bar.floating_panels && panel_owner(w).is_some() => layout::popover(st, cx.ctx, p.from, s),
 +                // The fused Start and Home panel opens in the middle of the screen, not over the Start button.
-+                w if st.cfg.bar.floating_panels && panel_owner(w).is_some() => layout::popover(st, cx.ctx, floating_from(st, cx.ctx, w, p.from), s),
++                // It floats even when floating panels are off (default config of a new PC / laptop).
++                w if (st.cfg.bar.floating_panels && panel_owner(w).is_some()) || (matches!(w, What::Start) && views::start::fused(st, cx.ctx)) => {
++                    layout::popover(st, cx.ctx, floating_from(st, cx.ctx, w, p.from), s)
++                }
                  _ => layout::above(st, cx.ctx, p.from, s, 10.0),
              }
          };
-@@ -999,6 +1009,26 @@ mod tests {
+@@ -999,6 +1022,48 @@ mod tests {
          }
      }
      #[test]
@@ -81,6 +110,28 @@ index af5b852..3fe21d4 100644
 +        // While searching, Start goes back to the Start button like before.
 +        st.drafts.insert(Field::Search, smooth_core::edit::TextBox::new("no"));
 +        assert_eq!(floating_from(&st, ctx, &What::Start, button), button);
++    }
++    #[test]
++    fn fused_start_is_centered_even_without_floating_panels() {
++        let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
++        let mut st = State::new(Default::default(), look);
++        st.cfg.bar.floating_panels = false;
++        let ctx = Ctx { apps: 0, monitor: 0, w: 1366.0, h: 768.0 };
++        // Config neuve (portable) : panneaux flottants desactives, les panneaux s'accrochent a la pilule.
++        assert_eq!(grown_island(&st, ctx, &What::Home), Some(Island::Pill));
++        assert_eq!(grown_island(&st, ctx, &What::Start), None, "la fusion flotte, centree sur l'ecran");
++        let button = rect(500.0, 700.0, 36.0, 32.0);
++        let size = (views::start::WIDTH + views::home::W, 700.0);
++        let r = layout::popover(&st, ctx, floating_from(&st, ctx, &What::Start, button), size);
++        assert_eq!(r.cx(), ctx.w / 2.0);
++        assert!(r.x >= layout::MARGIN && r.right() <= ctx.w - layout::MARGIN);
++        // En recherche, Start redevient accroche a la pilule comme avant.
++        st.drafts.insert(Field::Search, smooth_core::edit::TextBox::new("no"));
++        assert_eq!(grown_island(&st, ctx, &What::Start), Some(Island::Pill));
++        // Ecran trop etroit pour les deux colonnes : Start seul, accroche a la pilule.
++        st.drafts.insert(Field::Search, smooth_core::edit::TextBox::new(""));
++        let narrow = Ctx { w: 1000.0, ..ctx };
++        assert_eq!(grown_island(&st, narrow, &What::Start), Some(Island::Pill));
 +    }
 +    #[test]
      fn the_bar_leaves_only_when_nobody_needs_it() {

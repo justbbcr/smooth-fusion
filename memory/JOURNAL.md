@@ -81,3 +81,12 @@
 - 13:30 : suppression de l'ancien `Downloads\smooth.exe` et ajout de l'exclusion Defender
   `C:\Users\kamiz\AppData\Local\Programs\Smooth` (fenêtre UAC acceptée par Kam, commande élevée code 0, vérifié dans
   `Get-MpPreference`). Defender n'est pas désactivé.
+
+## 2026-12-27 (13:40) — Repo prêt pour reprise OpenCode + fix centrage portable
+- Kam demande de remplir le dépôt (mémoire, etc.) pour reprendre sur OpenCode depuis le portable, et signale que sur
+  le portable le panneau fusionné n'est pas centré.
+- Diagnostic : config neuve = `floating_panels = false` → panneau accroché à la pilule, décalé. Fix `grown_island` +
+  `rect_of` dans `overlay.rs` (la fusion flotte centrée même sans panneaux flottants) ; test 1366×768 ajouté.
+- `-Finalize` OK (275 tests, build OK), patch régénéré, `.opencode/commands/maj-fusion.md` versionné, README/AGENTS
+  complétés (reprise sur autre machine). Publication (`-Publish`) → workflow → nouvelle release, puis copie installée
+  de ce PC mise à jour avec `--install`.

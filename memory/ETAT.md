@@ -55,3 +55,18 @@
   masquée, pas de crash.txt.
 - 13:30 : `C:\Users\kamiz\Downloads\smooth.exe` (ancien officiel 0.5.0) **supprimé**. Exclusion Defender ajoutée via UAC :
   `C:\Users\kamiz\AppData\Local\Programs\Smooth` figure dans `(Get-MpPreference).ExclusionPath` (Defender reste actif).
+
+## 2026-12-27 13:40 — Fix centrage sur portable (panneaux flottants désactivés) + mémoire dans le dépôt
+- Kam : la fusion n'est pas centrée sur le portable. Cause : une config neuve a `floating_panels = false` (défaut) ;
+  le panneau fusionné grandissait depuis l'île pilule (`layout::grow`, hold 0.5) et se retrouvait décalé / collé à gauche.
+  Le fix de centrage ne s'appliquait que si `floating_panels = true`. Pas besoin de release séparée portable/desktop.
+- Correction (`overlay.rs`) : `grown_island(st, ctx, w)` → `None` pour `What::Start` fusionné (le panneau flotte même
+  sans panneaux flottants) ; `rect_of` utilise `layout::popover` centré pour `Start` fusionné quel que soit le réglage.
+  Home seule et la recherche (non fusionnée) gardent le comportement d'origine.
+- Nouveau test `overlay::tests::fused_start_is_centered_even_without_floating_panels` (écran 1366×768, Home accrochée à
+  la pilule, Start fusionné flottant centré, recherche accrochée, écran 1000 trop étroit → accroché).
+- `-Finalize` : **275 tests OK**, build OK (exe 3,16 Mo, 13:31). Patch régénéré (même base `v0.6.0`).
+- Dépôt : `.opencode/commands/maj-fusion.md` désormais versionné (`.gitignore` ne l'ignore plus) ; README + AGENTS.md
+  complétés (section « Reprendre sur une autre machine avec OpenCode », note centrage).
+- Nouvelle Release attendue via le workflow (`fusion-v0.6.0-r<run>` car `fusion-v0.6.0` existe) ; puis copie installée
+  de ce PC mise à jour avec `--install` depuis la nouvelle release.

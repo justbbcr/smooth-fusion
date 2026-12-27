@@ -25,6 +25,28 @@ Répondre à Kam **en français, avec des mots simples**.
   la nouvelle release tout seul. Vérifier ensuite avec `gh run list --repo justbbcr/smooth-fusion` et prévenir Kam.
   Ne jamais faire de `git push --force`.
 
+## Reprendre sur une autre machine avec OpenCode
+
+1. Cloner le dépôt public : `git clone https://github.com/justbbcr/smooth-fusion`, puis ouvrir OpenCode dans le dossier
+   cloné (l'agent lit `AGENTS.md` et `memory/INDEX.md` tout seul ; la commande `/maj-fusion` est dans
+   `.opencode/commands/maj-fusion.md`).
+2. Recréer le clone de travail `smooth/` (ignoré par git), sur la base notée dans `upstream-base.txt` :
+
+   ```powershell
+   git clone https://github.com/fursonek/smooth smooth
+   git -C smooth switch -c fusion (Get-Content upstream-base.txt)
+   git -C smooth apply ..\fusion.patch
+   git -C smooth add -A
+   git -C smooth commit -m "Fusion : Demarrer et Home dans un seul panneau"
+   ```
+
+   Vérifier : `git -C smooth diff (Get-Content upstream-base.txt)..fusion` doit être identique à `fusion.patch`.
+3. Outils : `gh` (GitHub CLI) connecté (`gh auth login`, `gh auth setup-git` ; pour pousser un changement de workflow :
+   `gh auth refresh -s workflow`) ; pour un build local, Rust + MinGW portable dans `tools\mingw\mingw64\bin` (ou VS
+   Build Tools). Sans build local possible, GitHub Actions compile et teste à chaque push sur `main` (suivre avec
+   `gh run list` / `gh run watch`).
+4. Le reste est identique : suivre « Procédure : mise à jour du dépôt distant ».
+
 ## Arborescence
 
 - `smooth/` : clone git de `https://github.com/fursonek/smooth`.
@@ -160,6 +182,11 @@ OpenCode `/maj-fusion`).
 
 - Écran < 1120 points de large : Démarrer seul s'affiche (limite connue). Écran peu haut : la liste Home ne défile pas,
   seuls les éléments qui tiennent sont dessinés.
+- **Panneaux flottants désactivés** (`floating_panels = false`, valeur par défaut d'une config neuve, ex. sur le
+  portable de Kam) : le panneau Start fusionné **flotte quand même et reste centré** sur l'écran
+  (`overlay::grown_island` renvoie `None` pour Start fusionné, `rect_of` utilise `layout::popover` centré). Sinon, avec
+  une config neuve, la pilule grandissait vers la gauche et le panneau était décalé. Home seule et la recherche gardent
+  le comportement d'origine (accrochés à la pilule / au bouton Démarrer). Une seule release sert donc portable et fixe.
 - Le glisser d'un fichier sur le bloc ouvre encore Home seul (volontaire). La pilule Home et le bloc date/heure
   n'ouvrent jamais la fusion, seulement Home (comportement de base voulu par Kam).
 - En `--try`, la barre peut être cachée derrière une fenêtre toujours-au-dessus (OpenCode, navigateur) : ne pas cliquer

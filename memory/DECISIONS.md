@@ -54,3 +54,12 @@ musique / date) doit refaire comme de base, et le panneau fusionné doit s'ouvri
 - On ne réécrit jamais une release : si le tag `fusion-v<version>` existe déjà, le workflow crée `fusion-v<version>-r<run>`.
 - `tools\maj-fusion.ps1 -Publish` fait le commit + push local ; pas de force push, l'historique de `main` ne fait
   qu'avancer (les réécritures de la branche `fusion` restent locales dans le clone `smooth/`).
+
+## 2026-12-27 13:40 — Centrage garanti même sans panneaux flottants ; une seule release
+- Cause du décalage sur le portable : config neuve → `floating_panels = false` (défaut) → le panneau fusionné
+  grandissait depuis la pilule au lieu de flotter centré. Pas de release « laptop » séparée : le code gère les deux cas.
+- `overlay::grown_island` (None pour Start fusionné) + branche `layout::popover` centrée dans `rect_of` quel que soit
+  `floating_panels`. Home seule et recherche restent comme d'origine.
+- `.opencode/commands/maj-fusion.md` est versionné dans le dépôt public pour retrouver `/maj-fusion` après un clone ;
+  `AGENTS.md` contient la procédure « Reprendre sur une autre machine avec OpenCode » (recréer `smooth/` depuis
+  `fusion.patch` + `upstream-base.txt`).
