@@ -104,3 +104,16 @@
   `Smooth.lnk`, entrée Applications installées « Smooth 0.6.0 », Run « Smooth » pointant vers la copie installée.
 - Ancien `Downloads\smooth.exe` supprimé. Defender : actif, aucune menace signalée pour Smooth pour l'instant
   (exclusion du dossier non vérifiable sans admin ; à ajouter via UAC si Defender supprime l'exe).
+
+## 2026-12-27 (23:15) — Bouton « Veille prolongée » (Hibernate) sur demande de Kam → Release r3
+- Clone de travail `smooth/` recréé sur le portable (v0.6.0 + `fusion.patch`, branche `fusion`). Pas de Rust ni MinGW
+  ici : tests et compilation délégués à GitHub Actions.
+- Code : `Session::Hibernate` (`state.rs`), `util::session::hibernate()` (`SetSuspendState(true, false, false)` dans
+  `util.rs`), bras dans `acts.rs`, entrée dans `Menu::Power` (`views/menu.rs`, icône `g::NIGHT`) et dans les commandes
+  de recherche (`search.rs`, tableau 14). Traductions `Hibernate = …` dans les 15 langues (`fr` : Veille prolongée) —
+  obligatoire, `catalogs_are_whole` compare les clés de toutes les langues.
+- `fusion.patch` régénéré par `git diff v0.6.0..fusion` (25 fichiers, 24 116 octets, sha256 `BC3C8911…`), vérifié
+  `git apply` sur un clone neuf v0.6.0. Commit `18f70a9` poussé sur `main` → workflow run `#3` (52178967557) succès
+  (tests + build MSVC) → Release `fusion-v0.6.0-r3` (`smooth.exe` sha256 `24BFE5D1…`, 4,15 Mo).
+- Portable : ancien Smooth arrêté (`--quit`), r3 installée par `--install` depuis la release → `Programs\Smooth\smooth.exe`
+  (hash r3, 2 processus, pas de crash). `powercfg /a` : veille prolongée disponible.

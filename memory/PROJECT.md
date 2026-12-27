@@ -24,6 +24,12 @@ Démarrer restent ceux de la barre des tâches de base. La barre elle-même ne c
    `rect_of` passe alors par `layout::popover` centré. Home seule et la recherche gardent leur ancre d'origine.
 6. `crates/shell/src/views/bar.rs` : **non modifié** (la 1re version le changeait, c'est annulé) : la pilule et le
    bloc date/heure ouvrent Home seule ; le bouton Démarrer ouvrait déjà `What::Start`.
+7. **Veille prolongée** (ajout du 27/12/2026) : `crates/platform/src/util.rs` (`session::hibernate()` →
+   `SetSuspendState(true, false, false)`, même schéma que `sleep`) ; `crates/shell/src/state.rs` (`Session::Hibernate`) ;
+   `crates/shell/src/acts.rs` ; `crates/shell/src/views/menu.rs` (entrée « Veille prolongée » dans le menu Power,
+   icône `g::NIGHT`) ; `crates/shell/src/search.rs` (commande « Hibernate ») ; `crates/core/src/lang/*.txt` (clé
+   `Hibernate = …` dans les 15 langues, « Veille prolongée » en français ; le test `catalogs_are_whole` exige la même
+   clé partout).
 
 `fusion.patch` = `git diff <upstream-base>..fusion` (base à jour : `v0.6.0` depuis le 26/12/2026 21:35 ; l'interface
 est traduite automatiquement en français par Smooth 0.6.0, sans rien changer à la fusion).

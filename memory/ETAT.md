@@ -85,3 +85,16 @@
 - Config `%LOCALAPPDATA%\Smooth\config.toml` : `updates = false`, `floating_panels = false` (défaut portable ; le fix
   r2 centre le panneau fusionné dans ce cas).
 - Pas encore de clone de travail `smooth/`, ni `tools\gh`, ni `tools\mingw` sur le portable.
+
+## 2026-12-27 23:15 — Bouton « Veille prolongée » (Hibernate) + Release r3
+- Ajouté à la fusion : « Veille prolongée » dans le menu Power (bouton Power du menu Démarrer, réglages rapides, clic
+  droit sur la barre) entre « Veille » et « Se déconnecter », et commande « Hibernate » dans la recherche.
+  `util::session::hibernate()` appelle `SetSuspendState(true, false, false)` (comme `sleep`, privilège arrêt activé).
+- 15 fichiers de langue complétés (fr : `Hibernate = Veille prolongée`) ; `fusion.patch` régénéré (25 fichiers,
+  sha256 `BC3C8911…`), appliqué proprement sur un clone neuf v0.6.0.
+- Publication : commit `18f70a9` sur `main` → workflow run `#3` (52178967557) **succès** (tests + build MSVC) → Release
+  **`fusion-v0.6.0-r3`** (`smooth.exe` sha256 `24BFE5D1…`, 4 151 296 octets ; `fusion.patch` sha256 `BC3C8911…`).
+- Portable : r3 installée via `--install` depuis la release (`Programs\Smooth\smooth.exe`, 2 processus, pas de crash) ;
+  `powercfg /a` confirme « Mettre en veille prolongée » disponible.
+- Clone de travail `smooth/` recréé sur le portable (v0.6.0 + fusion, branche `fusion`, 2 commits) ; pas de Rust/MinGW
+  sur le portable (tests et build par GitHub Actions).
