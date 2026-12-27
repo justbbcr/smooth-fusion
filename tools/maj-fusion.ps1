@@ -277,7 +277,7 @@ function Publish-Fusion([string]$baseTag) {
     $ErrorActionPreference = 'Continue'
     try {
         if (-not (Test-Path (Join-Path $root '.git'))) {
-            Say 'PUBLISH: pas de depot git a la racine du projet (git init + remote origin).'
+            Note 'PUBLISH: pas de depot git a la racine du projet (git init + remote origin).'
             return $false
         }
         # Le helper de credentials de gh doit etre trouvable pour git push.
@@ -287,17 +287,17 @@ function Publish-Fusion([string]$baseTag) {
         $st = (& git -C $root status --porcelain 2>&1 | Out-String).Trim()
         if ($st) {
             & git -C $root commit -m "Fusion Smooth $baseTag" 2>&1 | Out-Null
-            if ($LASTEXITCODE -ne 0) { Say 'PUBLISH: git commit a echoue.'; return $false }
+            if ($LASTEXITCODE -ne 0) { Note 'PUBLISH: git commit a echoue.'; return $false }
         }
         $br = (& git -C $root rev-parse --abbrev-ref HEAD 2>&1 | Out-String).Trim()
         $remotes = (& git -C $root remote 2>&1 | Out-String).Trim()
-        if ($remotes -notmatch '(^|\s)origin(\s|$)') { Say 'PUBLISH: pas de remote origin dans le depot du projet.'; return $false }
+        if ($remotes -notmatch '(^|\s)origin(\s|$)') { Note 'PUBLISH: pas de remote origin dans le depot du projet.'; return $false }
         & git -C $root push origin $br 2>&1 | Out-Null
-        if ($LASTEXITCODE -ne 0) { Say 'PUBLISH: git push a echoue (verifier gh auth status / gh auth setup-git).'; return $false }
+        if ($LASTEXITCODE -ne 0) { Note 'PUBLISH: git push a echoue (verifier gh auth status / gh auth setup-git).'; return $false }
         $url = (& git -C $root remote get-url origin 2>&1 | Out-String).Trim()
         $url = ($url -replace '^git@github\.com:', 'https://github.com/') -replace '\.git$', ''
-        Say "PUBLISH: OK -> $url/actions (le workflow fusion-release compile, teste et publie la Release)"
-        Say "PUBLISH: telechargement direct quand c'est pret : $url/releases/latest/download/smooth.exe"
+        Note "PUBLISH: OK -> $url/actions (le workflow fusion-release compile, teste et publie la Release)"
+        Note "PUBLISH: telechargement direct quand c'est pret : $url/releases/latest/download/smooth.exe"
         return $true
     } finally {
         $ErrorActionPreference = $old
