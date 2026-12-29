@@ -1,7 +1,7 @@
 # Plan : fusionner Démarrer et le panneau central de Smooth
 
 ## But (pour l'IA qui reprend)
-Projet : https://github.com/fursonek/smooth (Rust, Windows 11, GPL-3.0), base = tag `v0.7.0`.
+Projet : https://github.com/fursonek/smooth (Rust, Windows 11, GPL-3.0), base = tag `v0.7.1`.
 Demande de Kam (précisée le 26/12/2026) : **seul le menu Démarrer porte la fusion**. Un clic sur le bouton
 Démarrer (la grille ⊞ de la barre) ou la touche Windows ouvre UN SEUL grand panneau **centré à l'écran** :
 à gauche le menu Démarrer (recherche, Pinned, Recent, All apps), à droite le panneau Home
@@ -30,6 +30,8 @@ elle-même ne change pas. Répondre à Kam en français, avec des mots simples.
       devenu natif en amont (nos ajouts r3 sont retirés) ; Start a été réécrit (tailles, dossiers, liste A–Z, positions
       d'ouverture) → fusion ré-adaptée : largeur = taille de Start + Home, `fused()` faux si `start_at = Middle`,
       panneau flottant centré quel que soit `floating_panels`. 776 tests OK, build local OK (3,96 Mo), rendus v0.7.0 OK.
+- [x] **Mise à jour upstream v0.7.0 → v0.7.1 appliquée le 29/12/2026** : rebase propre, aucun fichier de la fusion touché
+      en amont (correctifs notifications/Electron seulement). 777 tests OK, build local OK, rendus OK.
 
 ## Suivi des mises à jour upstream
 Voir `AGENTS.md` (procédure complète) et `memory/INDEX.md`. En bref :

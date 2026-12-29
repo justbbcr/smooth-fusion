@@ -53,7 +53,7 @@ Répondre à Kam **en français, avec des mots simples**.
   - Branche `fusion` = `upstream-base.txt` + 1 commit (ou plus) contenant notre fusion.
   - `origin` sert **uniquement à lire** (fetch). Ne jamais push, ne jamais réécrire l'historique autrement qu'en
     rebasant localement la branche `fusion`.
-- `upstream-base.txt` : tag upstream sur lequel la branche `fusion` est rebasée (aujourd'hui `v0.7.0`).
+- `upstream-base.txt` : tag upstream sur lequel la branche `fusion` est rebasée (aujourd'hui `v0.7.1`).
 - `fusion.patch` : `git diff <base>..fusion`, régénéré par le script. C'est le patch à partager.
 - `tools/maj-fusion.ps1` : outil de veille / rebase / build (voir plus bas).
 - `updates/` : rapports de mise à jour (`vX-rapport.md`) et journaux de build (`build/`).

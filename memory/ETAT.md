@@ -126,3 +126,11 @@
   touche Windows → panneau fusionné **centré** (bords ~408..1508 sur 1920), deux colonnes, nouveaux éléments v0.7 OK
   (icônes Épinglées, carte musique avec points de lecteurs, onglets, notifications groupées). Config inchangée
   (`updates = false`, `floating_panels = true`, `start_at` par défaut = Pill).
+
+
+## 2026-12-29 17:25 — Mise à jour upstream v0.7.0 → v0.7.1 (veille automatique)
+- v0.7.1 = petite version corrective (notifications affichées tout de suite dans la pilule, clic sur notification
+  Discord/Electron vers la bonne conversation). Aucun de nos 5 fichiers touché en amont → rebase propre, aucun conflit.
+- `-Apply` : base `v0.7.1`, commit fusion `e016ca0`, `fusion.patch` inchangé (mêmes hunks), **777 tests OK**, build local
+  OK (3,96 Mo, 17:23). Rendus `start` (deux colonnes), `home` (identique v0.7.0), `search` OK.
+- Publication à suivre (`-Publish`) → Release attendue `fusion-v0.7.1`, puis `--install` sur ce PC.

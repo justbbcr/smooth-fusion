@@ -130,3 +130,10 @@
 - Publication : commit `fa8e9ab` → workflow run `52532684475` **succès** → Release `fusion-v0.7.0` (latest, exe 3,81 Mo
   sha `E29551518650…`). Copie installée du PC fixe mise à jour via `--install` ; essai réel Win → panneau fusionné
   centré v0.7.0 en français, deux colonnes OK. Le portable peut reprendre le même lien de téléchargement.
+
+
+## 2026-12-29 (17:25) — Veille automatique : Smooth v0.7.1
+- Diagnostic : aucun fichier commun, merge propre. Rapport `updates/v0.7.1-rapport.md` (v0.7.1 corrige les
+  notifications en retard dans la pilule et le clic des notifications Electron/Discord).
+- `-Apply` : rebase propre sur v0.7.1, patch régénéré (identique), 777 tests OK, build local OK. Docs/mémoire mises à
+  jour, puis publication et installation sur le PC.

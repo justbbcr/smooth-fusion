@@ -73,3 +73,7 @@ musique / date) doit refaire comme de base, et le panneau fusionné doit s'ouvri
   le placement natif ; une recherche garde Start seul comme avant.
 - Sur ce PC (jonction `smooth\target` → E:), forcer `CARGO_TARGET_DIR` vers le chemin réel E: pour que le test amont
   `stats::tests::this_process_is_found_with_what_it_uses` passe (sinon faux échec lié à `current_exe()`).
+
+
+## 2026-12-29 — v0.7.1 : mise à jour de routine
+- Version corrective sans impact sur la fusion (aucun fichier commun) : simple rebase, aucun changement de conception.
