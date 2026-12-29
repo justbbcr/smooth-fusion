@@ -134,3 +134,7 @@
 - `-Apply` : base `v0.7.1`, commit fusion `e016ca0`, `fusion.patch` inchangé (mêmes hunks), **777 tests OK**, build local
   OK (3,96 Mo, 17:23). Rendus `start` (deux colonnes), `home` (identique v0.7.0), `search` OK.
 - Publication à suivre (`-Publish`) → Release attendue `fusion-v0.7.1`, puis `--install` sur ce PC.
+- Publication : workflow run `52563035266` **succès** (29/12 16:31 UTC) → Release **`fusion-v0.7.1`** (latest) avec
+  `smooth.exe` (3,81 Mo, sha256 `FE06E72A9868…`, ProductVersion 0.7.1). Copie installée de ce PC mise à jour via
+  `--install` (même sha, 17:31:29) ; 2 processus actifs (6520 + 11060 depuis 17:31:32). Le portable peut reprendre le
+  même lien de téléchargement.

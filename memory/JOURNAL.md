@@ -137,3 +137,5 @@
   notifications en retard dans la pilule et le clic des notifications Electron/Discord).
 - `-Apply` : rebase propre sur v0.7.1, patch régénéré (identique), 777 tests OK, build local OK. Docs/mémoire mises à
   jour, puis publication et installation sur le PC.
+- Publication : commit `8a704bf` → workflow run `52563035266` **succès** → Release `fusion-v0.7.1` (latest, exe 3,81 Mo
+  sha `FE06E72A9868…`). Copie installée du PC fixe mise à jour via `--install` (processus 6520 + 11060).
