@@ -171,6 +171,11 @@ function Invoke-Build {
     $logs = Join-Path $updatesDir 'build'
     New-Item -ItemType Directory -Force -Path $logs | Out-Null
 
+    # Si target est une jonction vers un autre disque (C: presque plein sur ce PC), compiler via le vrai chemin :
+    # sinon current_exe() renvoie le chemin de la jonction et un test de smooth-platform echoue a tort.
+    $realTarget = 'E:\smooth-fusion-build\target'
+    if ((Test-Path $realTarget) -and (Test-Path (Join-Path $Repo 'target'))) { $env:CARGO_TARGET_DIR = $realTarget }
+
     Note "TESTS: cargo test --workspace --locked ..."
     $t = Invoke-Native $cargo @('test', '--workspace', '--locked') (Join-Path $logs 'tests.log') $Repo
     if ($t.Code -ne 0) {

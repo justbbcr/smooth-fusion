@@ -1,7 +1,7 @@
 # Plan : fusionner Démarrer et le panneau central de Smooth
 
 ## But (pour l'IA qui reprend)
-Projet : https://github.com/fursonek/smooth (Rust, Windows 11, GPL-3.0), base = tag `v0.6.0`.
+Projet : https://github.com/fursonek/smooth (Rust, Windows 11, GPL-3.0), base = tag `v0.7.0`.
 Demande de Kam (précisée le 26/12/2026) : **seul le menu Démarrer porte la fusion**. Un clic sur le bouton
 Démarrer (la grille ⊞ de la barre) ou la touche Windows ouvre UN SEUL grand panneau **centré à l'écran** :
 à gauche le menu Démarrer (recherche, Pinned, Recent, All apps), à droite le panneau Home
@@ -26,6 +26,10 @@ elle-même ne change pas. Répondre à Kam en français, avec des mots simples.
       a disparu). 274 tests OK, exe 3,16 Mo. Essai réel v0.6.0 en mode complet OK : interface en français
       automatiquement, touche Windows → panneau fusionné centré, « no » → résultats seuls, effacer → deux colonnes,
       touche Windows → fermeture.
+- [x] **Mise à jour upstream v0.6.0 → v0.7.0 appliquée le 29/12/2026** : rebase avec conflits résolus. Hibernate est
+      devenu natif en amont (nos ajouts r3 sont retirés) ; Start a été réécrit (tailles, dossiers, liste A–Z, positions
+      d'ouverture) → fusion ré-adaptée : largeur = taille de Start + Home, `fused()` faux si `start_at = Middle`,
+      panneau flottant centré quel que soit `floating_panels`. 776 tests OK, build local OK (3,96 Mo), rendus v0.7.0 OK.
 
 ## Suivi des mises à jour upstream
 Voir `AGENTS.md` (procédure complète) et `memory/INDEX.md`. En bref :
@@ -40,38 +44,36 @@ automatique quotidienne.
    - `body` appelle `body_in(ui, area, max)`. Avec `scroll == false`, on dessine seulement les
      lignes qui tiennent, car un panneau n'a qu'une seule zone qui défile (la liste d'apps).
 2. `views/start.rs`
-   - `WIDTH = 640` (pub), `BOTH = WIDTH + home::W`.
-   - `fused(st, ctx)` : vrai sans recherche et si l'écran a la place pour `BOTH`.
-   - `size` : largeur `BOTH` si `fused`, hauteur = la plus grande des deux colonnes.
-   - `draw` : sans recherche et si la place suffit, couper `home::W` à droite et y dessiner Home.
-   - Pendant une recherche : résultats comme avant, sans la colonne Home.
+   - `base_width()` = `2*PAD + colonnes*COLUMN` selon la taille choisie (Small/Normal/Large) ; `joined_width()` = largeur Start + `home::W`.
+   - `fused(st, ctx)` : vrai sans recherche, si `start_at != Middle` et si `joined_width() <= ctx.w - 24`.
+   - `rest` : si `fused`, largeur = `joined_width()`, hauteur = max(hauteur Start, `home::size().1`).
+   - `draw` : si `fused`, couper `home::W` à droite et y dessiner Home (`draw_in(..., false)`) ; le reste (pins, dossiers, liste A–Z, footer) suit Start v0.7.
+   - Pendant une recherche ou en `StartAt::Middle` : Start seul, comportement amont.
 3. `views/mod.rs` : `What::Start` s'abonne aussi aux sujets de Home ; sa clé inclut `st.tab`.
 4. `app.rs`
-   - Rafraîchissement chaque seconde pour `Home | Start`.
+   - `music_card()` inclut `What::Start` (la carte musique du panneau fusionné se rafraîchit chaque seconde).
    - `prepare(What::Start)` met aussi à jour `st.day` et `st.now`.
-   - (Le cas « Start ancré aux apps quand floating panels » est conservé, comme de base, pour que la recherche
-     ouverte par la touche Windows s'ancre sur le bouton Démarrer.)
 5. `overlay.rs`
-   - `floating_from(st, ctx, what, from)` : pour `What::Start` quand `fused`, l'ancre devient le milieu de l'écran
-     (`layout::popover` centre alors le panneau sur l'écran) ; tout le reste garde son ancre d'origine.
-   - `grown_island(st, ctx, what)` : pour `What::Start` quand `fused`, renvoie `None` → le panneau flotte centré même
-     avec `floating_panels = false` (valeur par défaut d'une config neuve, cas du portable). `rect_of` utilise
-     `layout::popover` centré pour Start fusionné quel que soit le réglage. Recherche et Home seule : comportement de base.
+   - `floating_from(st, ctx, what, from)` : pour `What::Start` quand `fused`, ancre au centre de l'écran.
+   - `grown_island(st, ctx, what)` : `None` pour Start fusionné → flotte centré même sans panneaux flottants ; utilisé dans `refresh` (`owner`).
+   - `place_of` : branche `What::Start` fusionné → `layout::popover` centré ; le reste garde la logique amont (`floats`, `centred`, `StartFolder`…).
 6. `views/bar.rs` : **non modifié par la fusion** (identique à l'amont) : la pilule, la musique et le bloc date/heure ouvrent
    toujours Home seule ; seul le bouton Démarrer (grille ⊞, déjà `Act::Toggle(What::Start)` de base) ouvre Start,
    donc désormais le panneau fusionné. Le glisser d'un fichier sur le bloc ouvre toujours Home seul.
+7. Depuis v0.7.0, « Veille prolongée » (Hibernate) est natif en amont : nos ajouts r3 (util.rs, state.rs, acts.rs,
+   search.rs, menu.rs, 15 langues) ne font plus partie du patch.
 
 ## Compiler et essayer (PC Windows de Kam)
 Le clone `smooth/` existe déjà ici (branche `fusion`, outillage dans `AGENTS.md`) :
 
-    powershell -NoProfile -ExecutionPolicy Bypass -File tools\maj-fusion.ps1 -Finalize -Tag v0.6.0
+    powershell -NoProfile -ExecutionPolicy Bypass -File tools\maj-fusion.ps1 -Finalize -Tag v0.7.0
     smooth\target\release\smooth.exe --try
 
 Sinon, sur une autre machine : Rust + Visual Studio Build Tools avec C++, puis
 
     git clone https://github.com/fursonek/smooth
     cd smooth
-    git checkout v0.6.0
+    git checkout v0.7.0
     git apply chemin\vers\fusion.patch
     cargo test --workspace --locked
     cargo build --release --locked -p smooth-shell

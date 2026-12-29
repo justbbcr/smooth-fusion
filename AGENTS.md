@@ -53,7 +53,7 @@ Répondre à Kam **en français, avec des mots simples**.
   - Branche `fusion` = `upstream-base.txt` + 1 commit (ou plus) contenant notre fusion.
   - `origin` sert **uniquement à lire** (fetch). Ne jamais push, ne jamais réécrire l'historique autrement qu'en
     rebasant localement la branche `fusion`.
-- `upstream-base.txt` : tag upstream sur lequel la branche `fusion` est rebasée (aujourd'hui `v0.6.0`).
+- `upstream-base.txt` : tag upstream sur lequel la branche `fusion` est rebasée (aujourd'hui `v0.7.0`).
 - `fusion.patch` : `git diff <base>..fusion`, régénéré par le script. C'est le patch à partager.
 - `tools/maj-fusion.ps1` : outil de veille / rebase / build (voir plus bas).
 - `updates/` : rapports de mise à jour (`vX-rapport.md`) et journaux de build (`build/`).
@@ -182,6 +182,14 @@ OpenCode `/maj-fusion`).
 
 - Écran < 1120 points de large : Démarrer seul s'affiche (limite connue). Écran peu haut : la liste Home ne défile pas,
   seuls les éléments qui tiennent sont dessinés.
+- Depuis v0.7.0 : Hibernate (« Veille prolongée ») est **natif en amont** (ne pas le ré-ajouter). Start a des tailles
+  (`search.start_size` Small/Normal/Large) et des positions (`search.start_at` Pill/Button/Middle) : la fusion s'adapte
+  à la taille (largeur Start + Home) ; elle est **désactivée si `start_at = Middle`** (Start amont seul au milieu) et si
+  l'écran est trop étroit. Si une prochaine version touche `floats`/`place_of`/`StartFolder`/`StartAt`, regarder en
+  priorité `overlay.rs`, `start.rs`, `home.rs`.
+- Sur ce PC, `smooth\target` est une jonction vers E: ; lancer les tests via le chemin de la jonction fait échouer à
+  tort `stats::tests::this_process_is_found_with_what_it_uses` (`current_exe()` renvoie C: alors que Windows voit E:).
+  `tools/maj-fusion.ps1` règle `CARGO_TARGET_DIR=E:\smooth-fusion-build\target` pour l'éviter.
 - **Panneaux flottants désactivés** (`floating_panels = false`, valeur par défaut d'une config neuve, ex. sur le
   portable de Kam) : le panneau Start fusionné **flotte quand même et reste centré** sur l'écran
   (`overlay::grown_island` renvoie `None` pour Start fusionné, `rect_of` utilise `layout::popover` centré). Sinon, avec

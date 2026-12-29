@@ -117,3 +117,13 @@
   (tests + build MSVC) → Release `fusion-v0.6.0-r3` (`smooth.exe` sha256 `24BFE5D1…`, 4,15 Mo).
 - Portable : ancien Smooth arrêté (`--quit`), r3 installée par `--install` depuis la release → `Programs\Smooth\smooth.exe`
   (hash r3, 2 processus, pas de crash). `powercfg /a` : veille prolongée disponible.
+
+
+## 2026-12-29 (14:45) — Veille automatique : Smooth v0.7.0 adaptée
+- Message de veille (v0.7.0). Diagnostic : conflits sur 10 fichiers, notamment à cause d'Hibernate désormais natif et
+  de la réécriture de Start (tailles, dossiers, positions). Rapport `updates/v0.7.0-rapport.md`.
+- `-Apply` : rebase en pause. Fichiers Hibernate pris côté amont (`checkout --ours` puis `add`). Fusion ré-appliquée à
+  la main sur v0.7.0 dans start.rs, home.rs, overlay.rs, app.rs, mod.rs (voir ETAT). Premier `-Finalize` : une erreur
+  de test (`layout::MARGIN` privé → 8.0) puis faux échec `stats::tests::this_process_is_found_with_what_it_uses` dû à
+  la jonction E: → `CARGO_TARGET_DIR` réel dans `maj-fusion.ps1`. `-Finalize` final : **776 tests OK**, build local
+  OK (3,96 Mo), rendus v0.7.0 OK. Docs/PLAN/AGENTS/README mis à jour. Publication en cours.

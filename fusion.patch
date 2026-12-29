@@ -1,257 +1,31 @@
-diff --git a/crates/core/src/lang/cs.txt b/crates/core/src/lang/cs.txt
-index dbdec1d..b642b66 100644
---- a/crates/core/src/lang/cs.txt
-+++ b/crates/core/src/lang/cs.txt
-@@ -120,6 +120,7 @@ Restart Explorer = Restartovat Průzkumníka
- Quit = Ukončit
- Lock = Zamknout
- Sleep = Uspat
-+Hibernate = Hibernovat
- Sign out = Odhlásit se
- Restart = Restartovat
- Shut down = Vypnout
-diff --git a/crates/core/src/lang/de.txt b/crates/core/src/lang/de.txt
-index bf964f3..008908c 100644
---- a/crates/core/src/lang/de.txt
-+++ b/crates/core/src/lang/de.txt
-@@ -120,6 +120,7 @@ Restart Explorer = Explorer neu starten
- Quit = Beenden
- Lock = Sperren
- Sleep = Energiesparen
-+Hibernate = Ruhezustand
- Sign out = Abmelden
- Restart = Neu starten
- Shut down = Herunterfahren
-diff --git a/crates/core/src/lang/es.txt b/crates/core/src/lang/es.txt
-index db0d6ff..d1b3b23 100644
---- a/crates/core/src/lang/es.txt
-+++ b/crates/core/src/lang/es.txt
-@@ -122,6 +122,7 @@ Restart Explorer = Reiniciar el Explorador de archivos
- Quit = Salir
- Lock = Bloquear
- Sleep = Suspender
-+Hibernate = Hibernar
- Sign out = Cerrar sesión
- Restart = Reiniciar
- Shut down = Apagar
-diff --git a/crates/core/src/lang/fr.txt b/crates/core/src/lang/fr.txt
-index d7524bc..d7a64ac 100644
---- a/crates/core/src/lang/fr.txt
-+++ b/crates/core/src/lang/fr.txt
-@@ -120,6 +120,7 @@ Restart Explorer = Redémarrer l'Explorateur
- Quit = Quitter
- Lock = Verrouiller
- Sleep = Veille
-+Hibernate = Veille prolongée
- Sign out = Se déconnecter
- Restart = Redémarrer
- Shut down = Arrêter
-diff --git a/crates/core/src/lang/hu.txt b/crates/core/src/lang/hu.txt
-index fa76242..6967601 100644
---- a/crates/core/src/lang/hu.txt
-+++ b/crates/core/src/lang/hu.txt
-@@ -120,6 +120,7 @@ Restart Explorer = Az Explorer újraindítása
- Quit = Kilépés
- Lock = Zárolás
- Sleep = Alvó állapot
-+Hibernate = Hibernálás
- Sign out = Kijelentkezés
- Restart = Újraindítás
- Shut down = Leállítás
-diff --git a/crates/core/src/lang/it.txt b/crates/core/src/lang/it.txt
-index 6d78569..19e49f7 100644
---- a/crates/core/src/lang/it.txt
-+++ b/crates/core/src/lang/it.txt
-@@ -119,6 +119,7 @@ Restart Explorer = Riavvia Esplora risorse
- Quit = Esci
- Lock = Blocca
- Sleep = Sospendi
-+Hibernate = Iberna
- Sign out = Disconnetti
- Restart = Riavvia
- Shut down = Arresta il sistema
-diff --git a/crates/core/src/lang/ja.txt b/crates/core/src/lang/ja.txt
-index bc5945a..d8712ae 100644
---- a/crates/core/src/lang/ja.txt
-+++ b/crates/core/src/lang/ja.txt
-@@ -122,6 +122,7 @@ Restart Explorer = エクスプローラーを再起動
- Quit = 終了
- Lock = ロック
- Sleep = スリープ
-+Hibernate = 休止状態
- Sign out = サインアウト
- Restart = 再起動
- Shut down = シャットダウン
-diff --git a/crates/core/src/lang/ko.txt b/crates/core/src/lang/ko.txt
-index fc2a1a8..33d5142 100644
---- a/crates/core/src/lang/ko.txt
-+++ b/crates/core/src/lang/ko.txt
-@@ -121,6 +121,7 @@ Restart Explorer = 탐색기 다시 시작
- Quit = 종료
- Lock = 잠금
- Sleep = 절전
-+Hibernate = 최대 절전 모드
- Sign out = 로그아웃
- Restart = 다시 시작
- Shut down = 시스템 종료
-diff --git a/crates/core/src/lang/pl.txt b/crates/core/src/lang/pl.txt
-index d1d7a64..b564f96 100644
---- a/crates/core/src/lang/pl.txt
-+++ b/crates/core/src/lang/pl.txt
-@@ -119,6 +119,7 @@ Restart Explorer = Uruchom ponownie Eksploratora
- Quit = Zakończ
- Lock = Zablokuj
- Sleep = Uśpij
-+Hibernate = Hibernuj
- Sign out = Wyloguj
- Restart = Uruchom ponownie
- Shut down = Zamknij system
-diff --git a/crates/core/src/lang/pt.txt b/crates/core/src/lang/pt.txt
-index 6ce1aa2..cbaa9ed 100644
---- a/crates/core/src/lang/pt.txt
-+++ b/crates/core/src/lang/pt.txt
-@@ -123,6 +123,7 @@ Restart Explorer = Reiniciar o Explorer
- Quit = Sair
- Lock = Bloquear
- Sleep = Suspender
-+Hibernate = Hibernar
- Sign out = Sair da conta
- Restart = Reiniciar
- Shut down = Desligar
-diff --git a/crates/core/src/lang/ru.txt b/crates/core/src/lang/ru.txt
-index f7f3710..d56df86 100644
---- a/crates/core/src/lang/ru.txt
-+++ b/crates/core/src/lang/ru.txt
-@@ -119,6 +119,7 @@ Restart Explorer = Перезапустить Проводник
- Quit = Выйти
- Lock = Заблокировать
- Sleep = Спящий режим
-+Hibernate = Гибернация
- Sign out = Выйти из системы
- Restart = Перезагрузить
- Shut down = Завершить работу
-diff --git a/crates/core/src/lang/tr.txt b/crates/core/src/lang/tr.txt
-index e5f1460..fd788b9 100644
---- a/crates/core/src/lang/tr.txt
-+++ b/crates/core/src/lang/tr.txt
-@@ -122,6 +122,7 @@ Restart Explorer = Dosya Gezgini’ni yeniden başlat
- Quit = Çık
- Lock = Kilitle
- Sleep = Uyku
-+Hibernate = Hazırda beklet
- Sign out = Oturumu kapat
- Restart = Yeniden başlat
- Shut down = Bilgisayarı kapat
-diff --git a/crates/core/src/lang/vi.txt b/crates/core/src/lang/vi.txt
-index 223ae6d..fcfa648 100644
---- a/crates/core/src/lang/vi.txt
-+++ b/crates/core/src/lang/vi.txt
-@@ -123,6 +123,7 @@ Restart Explorer = Khởi động lại Explorer
- Quit = Thoát
- Lock = Khóa
- Sleep = Ngủ
-+Hibernate = Ngủ đông
- Sign out = Đăng xuất
- Restart = Khởi động lại
- Shut down = Tắt máy
-diff --git a/crates/core/src/lang/zh-cn.txt b/crates/core/src/lang/zh-cn.txt
-index a1386a5..2ca438c 100644
---- a/crates/core/src/lang/zh-cn.txt
-+++ b/crates/core/src/lang/zh-cn.txt
-@@ -122,6 +122,7 @@ Restart Explorer = 重启资源管理器
- Quit = 退出
- Lock = 锁定
- Sleep = 睡眠
-+Hibernate = 休眠
- Sign out = 注销
- Restart = 重启
- Shut down = 关机
-diff --git a/crates/core/src/lang/zh-tw.txt b/crates/core/src/lang/zh-tw.txt
-index b97f6bd..4b8ba24 100644
---- a/crates/core/src/lang/zh-tw.txt
-+++ b/crates/core/src/lang/zh-tw.txt
-@@ -122,6 +122,7 @@ Restart Explorer = 重新啟動檔案總管
- Quit = 結束 Smooth
- Lock = 鎖定
- Sleep = 睡眠
-+Hibernate = 休眠
- Sign out = 登出
- Restart = 重新啟動
- Shut down = 關機
-diff --git a/crates/platform/src/util.rs b/crates/platform/src/util.rs
-index d78c3ab..6a3a611 100644
---- a/crates/platform/src/util.rs
-+++ b/crates/platform/src/util.rs
-@@ -328,7 +328,7 @@ pub fn user_name() -> String {
- }
- 
- pub mod session {
--    //! Lock, sleep, sign out, restart, shut down.
-+    //! Lock, sleep, hibernate, sign out, restart, shut down.
-     use windows::core::*;
-     use windows::Win32::Foundation::*;
-     use windows::Win32::Security::*;
-@@ -362,6 +362,11 @@ pub mod session {
-         let _ = allow();
-         std::thread::spawn(|| unsafe { SetSuspendState(false, false, false) });
-     }
-+    /// Hibernate: the memory is written to disk first. Windows must have it turned on (`powercfg /hibernate on`).
-+    pub fn hibernate() {
-+        let _ = allow();
-+        std::thread::spawn(|| unsafe { SetSuspendState(true, false, false) });
-+    }
-     pub fn restart() {
-         let _ = allow();
-         unsafe {
-diff --git a/crates/shell/src/acts.rs b/crates/shell/src/acts.rs
-index c413777..8531278 100644
---- a/crates/shell/src/acts.rs
-+++ b/crates/shell/src/acts.rs
-@@ -264,6 +264,7 @@ impl App {
-                 match s {
-                     Session::Lock => util::session::lock(),
-                     Session::Sleep => util::session::sleep(),
-+                    Session::Hibernate => util::session::hibernate(),
-                     Session::SignOut => util::session::sign_out(),
-                     Session::Restart => util::session::restart(),
-                     Session::ShutDown => util::session::shut_down(),
 diff --git a/crates/shell/src/app.rs b/crates/shell/src/app.rs
-index 208c439..acb65ec 100644
+index e4a0142..2b8d71a 100644
 --- a/crates/shell/src/app.rs
 +++ b/crates/shell/src/app.rs
-@@ -510,7 +510,7 @@ impl App {
-             self.cancel(Tick::Stats);
-         }
-         // The second hand: a running timer, or a song that is being looked at.
--        let home = self.shown.panel.as_ref().is_some_and(|p| p.what == What::Home);
-+        let home = self.shown.panel.as_ref().is_some_and(|p| matches!(p.what, What::Home | What::Start));
-         let playing = self.st.track.as_ref().is_some_and(|t| t.playing);
-         let running = self.st.timer.as_ref().filter(|t| t.paused.is_none()).map(|t| t.left());
-         if let Some(left) = running {
-@@ -556,7 +556,7 @@ impl App {
-                 if self.st.timer.as_ref().is_some_and(|t| t.paused.is_none() && t.left().is_zero()) {
-                     self.timer_done();
-                 }
--                self.dirty |= topic::TIMER | if self.shown.panel.as_ref().is_some_and(|p| p.what == What::Home) { topic::MEDIA } else { 0 };
-+                self.dirty |= topic::TIMER | if self.shown.panel.as_ref().is_some_and(|p| matches!(p.what, What::Home | What::Start)) { topic::MEDIA } else { 0 };
-             }
-             Tick::Stats => {
-                 let widget = match self.shown.panel.as_ref().map(|p| &p.what) {
-@@ -1696,6 +1696,8 @@ impl App {
-         let _ = self.to.audio.send(audio::Cmd::Watch(watch));
+@@ -2177,7 +2177,7 @@ impl App {
+     }
+     /// Whether a panel with the music card is open.
+     pub fn music_card(&self) -> bool {
+-        matches!(self.panel(), Some(What::Home | What::Player))
++        matches!(self.panel(), Some(What::Home | What::Player | What::Start))
+     }
+     fn sings(&self) -> bool {
+         let read = self.music_card() && self.st.tab == Tab::Lyrics;
+@@ -2780,6 +2780,8 @@ impl App {
          match w {
              What::Start => {
+                 self.st.start_folder = None;
 +                self.st.day = self.st.today();
 +                self.st.now = util::local_now();
                  self.st.drafts.insert(Field::Search, TextBox::default());
                  (self.st.results, self.st.selected) = (vec![], 0);
-                 self.set_field(Some(Field::Search));
+                 self.st.can_hibernate = util::session::can_hibernate();
 diff --git a/crates/shell/src/overlay.rs b/crates/shell/src/overlay.rs
-index af5b852..99e654f 100644
+index c4e9e15..32af351 100644
 --- a/crates/shell/src/overlay.rs
 +++ b/crates/shell/src/overlay.rs
-@@ -53,6 +53,16 @@ pub fn grows_from(st: &State, w: &What) -> Option<Island> {
-     }
+@@ -68,6 +68,16 @@ pub fn floats(st: &State, w: &What) -> bool {
+     panel_owner(w).is_some() && (st.cfg.bar.floats() || *w == What::Start && st.cfg.search.start_at != StartAt::Pill)
  }
  
 +/// Which island actually grows into the open panel on this screen. The fused Start and Home panel
@@ -267,7 +41,16 @@ index af5b852..99e654f 100644
  /// The island that normally expands, even when the panel is set to float.
  pub fn panel_owner(w: &What) -> Option<Island> {
      match w {
-@@ -64,6 +74,15 @@ pub fn panel_owner(w: &What) -> Option<Island> {
+@@ -109,6 +119,8 @@ pub fn place_of(st: &State, sh: &Shared, ctx: Ctx, p: &Panel, apps: Option<Rect>
+         What::Menu(_) => layout::at(st, ctx, p.from.x, p.from.y, s),
+         // Magnified apps reach above the bar.
+         What::Tip(_) => layout::above(st, ctx, p.from, s, if apps.is_some_and(|a| a.contains(p.from.cx(), p.from.cy())) { 19.0 } else { 9.0 }),
++        // The fused Start and Home panel opens centered above the bar, even when floating panels are off.
++        w if matches!(w, What::Start) && views::start::fused(st, ctx) => layout::popover(st, ctx, floating_from(st, ctx, w, p.from), s),
+         w if floats(st, w) => layout::popover(st, ctx, p.from, s),
+         _ => layout::above(st, ctx, p.from, s, 10.0),
+     }
+@@ -121,6 +133,15 @@ fn centred(st: &State, w: &What) -> bool {
  pub fn in_the_middle(w: &What) -> bool {
      matches!(w, What::Settings(_) | What::Welcome(_) | What::Switcher)
  }
@@ -275,37 +58,24 @@ index af5b852..99e654f 100644
 +/// screen, not over the Start button; every other panel keeps opening over what it belongs to.
 +pub fn floating_from(st: &State, ctx: Ctx, w: &What, from: Rect) -> Rect {
 +    if matches!(w, What::Start) && views::start::fused(st, ctx) {
-+        rect(ctx.w / 2.0, 0.0, 0.0, 0.0)
++        rect(ctx.w / 2.0, ctx.h / 2.0, 0.0, 0.0)
 +    } else {
 +        from
 +    }
 +}
  
- /// How much of the bar a screen shows.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-@@ -320,7 +339,7 @@ impl Overlay {
-         let sh = self.gfx.shared.clone();
-         let mine = |p: &Option<Panel>| p.clone().filter(|p| p.monitor == self.m.id);
+ /// Room around the bar for its shadow, for magnified apps and for the light where the pointer calls it.
+ const REACH: f32 = 40.0;
+@@ -584,7 +605,7 @@ impl Overlay {
          let (panel, menu, tip) = (mine(&shown.panel), mine(&shown.menu), mine(&shown.picker).or_else(|| mine(&shown.tip)));
--        let grown = panel.as_ref().and_then(|p| Some((grows_from(st, &p.what)?, views::size(st, &sh, self.ctx, &p.what))));
-+        let grown = panel.as_ref().and_then(|p| Some((grown_island(st, self.ctx, &p.what)?, views::size(st, &sh, self.ctx, &p.what))));
-         let mut places = layout::islands(st, &sh, &mut self.ctx, grown);
-         // Adding a pin changes the width of the whole bar. Keep the switches under the pointer.
-         if matches!(panel.as_ref().map(|p| &p.what), Some(What::Quick(Quick::Tray))) {
-@@ -414,7 +433,11 @@ impl Overlay {
-                 What::Menu(_) => layout::at(st, cx.ctx, p.from.x, p.from.y, s),
-                 // Magnified apps reach above the bar.
-                 What::Tip(_) => layout::above(st, cx.ctx, p.from, s, if apps.is_some_and(|a| a.contains(p.from.cx(), p.from.cy())) { 19.0 } else { 9.0 }),
--                w if st.cfg.bar.floating_panels && panel_owner(w).is_some() => layout::popover(st, cx.ctx, p.from, s),
-+                // The fused Start and Home panel opens in the middle of the screen, not over the Start button.
-+                // It floats even when floating panels are off (default config of a new PC / laptop).
-+                w if (st.cfg.bar.floating_panels && panel_owner(w).is_some()) || (matches!(w, What::Start) && views::start::fused(st, cx.ctx)) => {
-+                    layout::popover(st, cx.ctx, floating_from(st, cx.ctx, w, p.from), s)
-+                }
-                 _ => layout::above(st, cx.ctx, p.from, s, 10.0),
-             }
-         };
-@@ -999,6 +1022,48 @@ mod tests {
+         let card = self.card(st).map(|c| Panel { what: What::Note, monitor: self.m.id, from: layout::corner(st, self.ctx, c, views::size(st, &sh, self.ctx, &What::Note)) });
+         // On a screen where its island is left out, a panel floats.
+-        let owner = |w: &What| grows_from(st, w).filter(|o| st.islands_on(self.m.id).any(|i| i == *o));
++        let owner = |w: &What| grown_island(st, self.ctx, w).filter(|o| st.islands_on(self.m.id).any(|i| i == *o));
+         let grown = panel.as_ref().and_then(|p| Some((owner(&p.what)?, views::size(st, &sh, self.ctx, &p.what))));
+         let edge = self.edge;
+         let mut places = arrange(st, &sh, &mut self.ctx, panel.as_ref(), grown);
+@@ -1660,6 +1681,48 @@ mod tests {
          }
      }
      #[test]
@@ -315,7 +85,7 @@ index af5b852..99e654f 100644
 +        st.cfg.bar.floating_panels = true;
 +        let ctx = Ctx { apps: 0, monitor: 0, w: 1920.0, h: 1080.0 };
 +        let button = rect(780.0, 1020.0, 36.0, 32.0);
-+        let size = (views::start::WIDTH + views::home::W, 700.0);
++        let size = (640.0 + views::home::W, 700.0);
 +        let r = layout::popover(&st, ctx, floating_from(&st, ctx, &What::Start, button), size);
 +        assert_eq!(r.cx(), ctx.w / 2.0);
 +        assert_eq!(r.w, size.0);
@@ -334,18 +104,18 @@ index af5b852..99e654f 100644
 +        let mut st = State::new(Default::default(), look);
 +        st.cfg.bar.floating_panels = false;
 +        let ctx = Ctx { apps: 0, monitor: 0, w: 1366.0, h: 768.0 };
-+        // Config neuve (portable) : panneaux flottants desactives, les panneaux s'accrochent a la pilule.
++        // Fresh config (laptop): floating panels off, panels grow out of the pill.
 +        assert_eq!(grown_island(&st, ctx, &What::Home), Some(Island::Pill));
-+        assert_eq!(grown_island(&st, ctx, &What::Start), None, "la fusion flotte, centree sur l'ecran");
++        assert_eq!(grown_island(&st, ctx, &What::Start), None, "the fusion floats, centered on the screen");
 +        let button = rect(500.0, 700.0, 36.0, 32.0);
-+        let size = (views::start::WIDTH + views::home::W, 700.0);
++        let size = (640.0 + views::home::W, 700.0);
 +        let r = layout::popover(&st, ctx, floating_from(&st, ctx, &What::Start, button), size);
 +        assert_eq!(r.cx(), ctx.w / 2.0);
-+        assert!(r.x >= layout::MARGIN && r.right() <= ctx.w - layout::MARGIN);
-+        // En recherche, Start redevient accroche a la pilule comme avant.
++        assert!(r.x >= 8.0 && r.right() <= ctx.w - 8.0);
++        // While searching, Start attaches to the pill again as before.
 +        st.drafts.insert(Field::Search, smooth_core::edit::TextBox::new("no"));
 +        assert_eq!(grown_island(&st, ctx, &What::Start), Some(Island::Pill));
-+        // Ecran trop etroit pour les deux colonnes : Start seul, accroche a la pilule.
++        // Too narrow for both columns: Start alone, attached to the pill.
 +        st.drafts.insert(Field::Search, smooth_core::edit::TextBox::new(""));
 +        let narrow = Ctx { w: 1000.0, ..ctx };
 +        assert_eq!(grown_island(&st, narrow, &What::Start), Some(Island::Pill));
@@ -354,49 +124,20 @@ index af5b852..99e654f 100644
      fn the_bar_leaves_only_when_nobody_needs_it() {
          let away = Scene { away: true, ..Default::default() };
          assert_eq!(Side::of(Scene { news: true, middle: true, ..Default::default() }), Side::Here);
-diff --git a/crates/shell/src/search.rs b/crates/shell/src/search.rs
-index 759ab9d..a36983a 100644
---- a/crates/shell/src/search.rs
-+++ b/crates/shell/src/search.rs
-@@ -119,10 +119,11 @@ pub fn results(st: &State, query: &str) -> Vec<Hit> {
-             v.push(app_hit(st, &a.id, s + known));
-         }
-     }
--    let commands: [(&'static str, char, Act); 13] = [
-+    let commands: [(&'static str, char, Act); 14] = [
-         ("Settings", g::SETTINGS, Act::Open(What::Settings(Page::General))),
-         ("Lock", g::LOCK, Act::Session(Session::Lock)),
-         ("Sleep", g::MOON, Act::Session(Session::Sleep)),
-+        ("Hibernate", g::NIGHT, Act::Session(Session::Hibernate)),
-         ("Restart", g::RESTART, Act::Session(Session::Restart)),
-         ("Shut down", g::POWER, Act::Session(Session::ShutDown)),
-         ("Sign out", g::SIGN_OUT, Act::Session(Session::SignOut)),
-diff --git a/crates/shell/src/state.rs b/crates/shell/src/state.rs
-index 4514b94..a0cc7f2 100644
---- a/crates/shell/src/state.rs
-+++ b/crates/shell/src/state.rs
-@@ -132,6 +132,7 @@ pub enum Slide {
- pub enum Session {
-     Lock,
-     Sleep,
-+    Hibernate,
-     SignOut,
-     Restart,
-     ShutDown,
 diff --git a/crates/shell/src/views/home.rs b/crates/shell/src/views/home.rs
-index a5a2f0a..404b20b 100644
+index d4e917d..b6b7650 100644
 --- a/crates/shell/src/views/home.rs
 +++ b/crates/shell/src/views/home.rs
-@@ -8,7 +8,7 @@ use smooth_core::i18n::{capital, long_date, tr, weekday_short};
+@@ -8,7 +8,7 @@ use smooth_core::i18n::{capital, pair, tr, weekday_short};
  use smooth_core::stash::StashKind;
  use smooth_core::{rect, Rect};
  
 -const W: f32 = 456.0;
 +pub const W: f32 = 456.0;
  const PAD: f32 = 18.0;
+ /// The list under the tabs, with three notifications in it, and with six.
  const LIST: f32 = 186.0;
- 
-@@ -57,9 +57,15 @@ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
+@@ -130,9 +130,15 @@ fn no_words(ui: &mut Ui, list: Rect) {
  }
  
  pub fn draw(ui: &mut Ui) {
@@ -407,16 +148,16 @@ index a5a2f0a..404b20b 100644
 +/// `scroll` is false beside Start, whose list is the one that scrolls.
 +pub fn draw_in(ui: &mut Ui, area: Rect, scroll: bool) {
      let (st, c) = (ui.st, ui.c);
-     let h = &st.cfg.home;
+     let parts = parts(st, ui.ctx);
 -    let mut a = ui.p.area().inset(PAD, PAD);
 +    let mut a = area.inset(PAD, PAD);
      let mut head = a.cut_top(50.0);
      a.cut_top(12.0);
      let set = head.cut_right(36.0);
-@@ -120,7 +126,13 @@ pub fn draw(ui: &mut Ui) {
+@@ -205,7 +211,13 @@ pub fn draw(ui: &mut Ui) {
              }
          } else {
-             let extra = if on == Tab::Todo { 0.0 } else { 34.0 };
+             let extra = if on == Tab::Stash { 34.0 } else { 0.0 };
 -            ui.out.body = Some((list, rows as f32 * row_height(on) + extra));
 +            if scroll {
 +                ui.out.body = Some((list, rows as f32 * row_height(on) + extra));
@@ -427,8 +168,8 @@ index a5a2f0a..404b20b 100644
 +            }
          }
      }
-     if h.calendar {
-@@ -279,13 +291,17 @@ pub fn ago(st: &State, utc: i64) -> String {
+     if st.cfg.home.calendar {
+@@ -470,13 +482,17 @@ pub fn ago(st: &State, utc: i64) -> String {
  }
  
  pub fn body(ui: &mut Ui) {
@@ -448,7 +189,7 @@ index a5a2f0a..404b20b 100644
                  let mut r = a.cut_top(h);
                  let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
                  let title = super::clips::title(i);
-@@ -314,7 +330,7 @@ pub fn body(ui: &mut Ui) {
+@@ -505,7 +521,7 @@ pub fn body(ui: &mut Ui) {
              ui.button(clear, None, tr("Clear everything"), Kind::Quiet, Act::StashClear);
          }
          Tab::Todo => {
@@ -457,95 +198,102 @@ index a5a2f0a..404b20b 100644
                  let mut r = a.cut_top(h);
                  let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
                  let s = ui.spot(hit, &t.text, 10.0, Act::TodoDone(i));
-@@ -333,7 +349,7 @@ pub fn body(ui: &mut Ui) {
+@@ -526,7 +542,7 @@ pub fn body(ui: &mut Ui) {
+         Tab::Lyrics => {
+             let now = st.line();
+             let seek = st.track.as_ref().is_some_and(|t| t.can_seek);
+-            for (i, l) in st.lyrics.iter().flat_map(|l| l.iter()).enumerate() {
++            for (i, l) in st.lyrics.iter().flat_map(|l| l.iter()).take(max).enumerate() {
+                 let r = a.cut_top(h);
+                 let words = if l.text.is_empty() { "♪" } else { &l.text };
+                 if i == now.unwrap_or(0) {
+@@ -540,7 +556,7 @@ pub fn body(ui: &mut Ui) {
              }
          }
          Tab::Notes => {
--            for n in &st.notes {
-+            for n in st.notes.iter().take(max) {
-                 let mut r = a.cut_top(h);
-                 let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
-                 ui.spot(hit, &format!("{}: {}. {}", n.app, n.title, n.body), 12.0, Act::NoteOpen(n.id));
-diff --git a/crates/shell/src/views/menu.rs b/crates/shell/src/views/menu.rs
-index e011462..4eae879 100644
---- a/crates/shell/src/views/menu.rs
-+++ b/crates/shell/src/views/menu.rs
-@@ -116,6 +116,7 @@ fn items(st: &State, monitor: isize, m: &Menu) -> Vec<Option<Item>> {
-         Menu::Power => vec![
-             i(g::LOCK, tr("Lock"), Act::Session(Session::Lock)),
-             i(g::MOON, tr("Sleep"), Act::Session(Session::Sleep)),
-+            i(g::NIGHT, tr("Hibernate"), Act::Session(Session::Hibernate)),
-             i(g::SIGN_OUT, tr("Sign out"), Act::Session(Session::SignOut)),
-             None,
-             i(g::RESTART, tr("Restart"), Act::Session(Session::Restart)),
+-            let rows = st.note_rows();
++            let rows: Vec<_> = st.note_rows().into_iter().take(max).collect();
+             if let Some(first) = rows.iter().position(|r| r.open) {
+                 let n = rows.iter().filter(|r| r.open).count();
+                 ui.plate(rect(a.x, a.y + first as f32 * h + 1.0, a.w, n as f32 * h - 2.0), 12.0, c.card);
 diff --git a/crates/shell/src/views/mod.rs b/crates/shell/src/views/mod.rs
-index d71bb3c..927e44f 100644
+index 9bf5a62..d614ec3 100644
 --- a/crates/shell/src/views/mod.rs
 +++ b/crates/shell/src/views/mod.rs
-@@ -86,7 +86,7 @@ pub fn topics(w: &What) -> u32 {
-         What::Island(I::Wallpaper) | What::Widget(I::Wallpaper) => WALL | ICONS,
+@@ -110,7 +110,9 @@ pub fn topics(w: &What) -> u32 {
          What::Widget(_) => VIEW,
-         What::Home => MEDIA | TIMER | NOTES | ICONS | AGENDA | CLOCK | LISTS | EDIT | VIEW | UPDATE,
--        What::Start => SEARCH | ICONS | APPS | EDIT | VIEW,
-+        What::Start => SEARCH | ICONS | APPS | EDIT | VIEW | MEDIA | TIMER | NOTES | AGENDA | CLOCK | LISTS | UPDATE,
+         What::Home => MEDIA | SOUND | TIMER | NOTES | ICONS | AGENDA | CLOCK | LISTS | EDIT | VIEW | UPDATE,
+         What::Player => MEDIA | SOUND | ICONS | VIEW,
+-        What::Start | What::StartFolder(_) => SEARCH | ICONS | APPS | EDIT | VIEW,
++        // The fused Start shows Home beside it, so it also follows what Home shows.
++        What::Start => SEARCH | ICONS | APPS | EDIT | VIEW | MEDIA | SOUND | TIMER | NOTES | AGENDA | CLOCK | LISTS | UPDATE,
++        What::StartFolder(_) => SEARCH | ICONS | APPS | EDIT | VIEW,
+         What::Calendar => AGENDA | CLOCK | EDIT | VIEW,
          What::Code => PILL | VIEW,
          What::Clips => LISTS | ICONS | EDIT | VIEW | CLOCK,
-         What::Shot => PILL | LISTS | ICONS | VIEW,
-@@ -146,7 +146,7 @@ pub fn key(st: &State, w: &What) -> Key {
-         What::Home => ("home".into(), format!("{:?}", st.tab)),
-         What::Clips => ("clips".into(), format!("{:?}", st.sort)),
+@@ -189,7 +191,7 @@ pub fn key(st: &State, w: &What, monitor: isize) -> Key {
+         What::Player => ("player".into(), (st.tab == Tab::Lyrics).to_string()),
+         What::Clips => (format!("clips{}", st.peek), format!("{:?}", st.sort)),
          // The results are chrome, not a list, and the panel changes size: a page change.
--        What::Start => (format!("start{}", st.draft(Field::Search).is_empty()), String::new()),
-+        What::Start => (format!("start{}", st.draft(Field::Search).is_empty()), format!("{:?}", st.tab)),
+-        What::Start => (format!("start{}", st.draft(Field::Search).trim().is_empty()), String::new()),
++        What::Start => (format!("start{}", st.draft(Field::Search).trim().is_empty()), format!("{:?}", st.tab)),
          What::Update => (format!("update{:?}", std::mem::discriminant(&st.update.stage)), String::new()),
+         What::Settings(_) if settings::finding(st) => ("settings".into(), "find".into()),
          What::Settings(p) => ("settings".into(), format!("{p:?}")),
-         w => (format!("{w:?}"), String::new()),
 diff --git a/crates/shell/src/views/start.rs b/crates/shell/src/views/start.rs
-index 9392ac0..1da1396 100644
+index 17ab992..b20dc6d 100644
 --- a/crates/shell/src/views/start.rs
 +++ b/crates/shell/src/views/start.rs
-@@ -5,6 +5,9 @@ use smooth_core::i18n::tr;
- use smooth_core::{rect, Rect};
- 
- const PAD: f32 = 18.0;
-+pub const WIDTH: f32 = 640.0;
-+/// Room for Start and the home panel side by side.
-+const BOTH: f32 = WIDTH + super::home::W;
- const COLS: usize = 6;
- const TILE: f32 = 92.0;
- pub const ROWS: usize = 7;
-@@ -31,6 +34,10 @@ fn listed(st: &State) -> &[smooth_platform::apps::App] {
+@@ -81,6 +81,19 @@ pub fn letters(st: &State) -> Vec<(char, f32)> {
  fn searching(st: &State) -> bool {
      !st.draft(Field::Search).trim().is_empty()
  }
-+/// Whether Start and Home are shown side by side: no search going on, and room for both columns.
++/// The width of Start alone, for the chosen size.
++fn base_width(st: &State) -> f32 {
++    2.0 * PAD + shape(st).0 as f32 * COLUMN
++}
++/// The width of Start and the Home panel side by side.
++fn joined_width(st: &State) -> f32 {
++    base_width(st) + super::home::W
++}
++/// Whether Start and Home are shown side by side: no search going on, room for both columns, and Start
++/// is not set to open alone in the middle of the screen.
 +pub fn fused(st: &State, ctx: Ctx) -> bool {
-+    !searching(st) && ctx.w - 24.0 >= BOTH
++    !searching(st) && st.cfg.search.start_at != StartAt::Middle && joined_width(st) <= ctx.w - 24.0
 +}
  
- pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
-     if searching(st) {
-@@ -44,12 +51,21 @@ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
-     // Pins, recent files and the beginning of all apps, so that it is clear there is more below.
-     let apps = if listed(st).is_empty() { 0.0 } else { 34.0 + 2.4 * TILE };
-     let list = 30.0 + pins * TILE + if recent > 0.0 { 34.0 + recent * 48.0 } else { 0.0 } + apps;
--    (640.0, (PAD + 48.0 + 12.0 + list + 10.0 + 40.0 + PAD).min(ctx.h - 24.0))
-+    let h = (PAD + 48.0 + 12.0 + list + 10.0 + 40.0 + PAD).min(ctx.h - 24.0);
-+    if fused(st, ctx) {
-+        return (BOTH, h.max(super::home::size(st, ctx).1));
-+    }
-+    (WIDTH, h)
+ /// Of the pins with their heading, up to that many rows of them.
+ fn pins_height(st: &State, most: usize) -> f32 {
+@@ -121,10 +134,15 @@ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
  }
+ /// While nothing is looked for.
+ fn rest(st: &State, ctx: Ctx) -> (f32, f32) {
+-    let w = 2.0 * PAD + shape(st).0 as f32 * COLUMN;
++    let w = base_width(st);
+     // In the middle of the screen it leaves the bar alone.
+     let room = ctx.h - if st.cfg.search.start_at == StartAt::Middle { (2.0 * crate::layout::strip(st)).max(120.0) } else { 24.0 };
+-    (w.min(ctx.w - 24.0), (PAD + 48.0 + 12.0 + shown_height(st) + 10.0 + 40.0 + PAD).min(room))
++    let h = (PAD + 48.0 + 12.0 + shown_height(st) + 10.0 + 40.0 + PAD).min(room);
++    if fused(st, ctx) {
++        // Start on the left, Home on the right: as tall as the taller of the two.
++        return ((w + super::home::W).min(ctx.w - 24.0), h.max(super::home::size(st, ctx).1).min(ctx.h - 24.0));
++    }
++    (w.min(ctx.w - 24.0), h)
+ }
+ /// Where it is in the middle of the screen. The field stays where it is when typing turns Start into search.
+ pub fn middle(st: &State, ctx: Ctx, s: (f32, f32)) -> Rect {
+@@ -134,7 +152,13 @@ pub fn middle(st: &State, ctx: Ctx, s: (f32, f32)) -> Rect {
  
  pub fn draw(ui: &mut Ui) {
      let (st, c) = (ui.st, ui.c);
 -    let mut a = ui.p.area().inset(PAD, PAD);
 +    let mut area = ui.p.area();
-+    if !searching(st) && area.w >= BOTH - 1.0 {
++    // The fused panel: Start on the left, Home on the right.
++    if !searching(st) && area.w >= joined_width(st) - 1.0 {
 +        let side = area.cut_right(super::home::W);
 +        super::home::draw_in(ui, side, false);
 +    }
 +    let mut a = area.inset(PAD, PAD);
-     let top = a.cut_top(48.0);
-     ui.field(top, Field::Search, tr("Search apps, files and the web"), Some(g::SEARCH), 15.0);
+     ui.field(a.cut_top(48.0), Field::Search, tr("Search apps, files and the web"), Some(g::SEARCH), 15.0);
      a.cut_top(12.0);
+     if searching(st) {

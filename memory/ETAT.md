@@ -98,3 +98,24 @@
   `powercfg /a` confirme « Mettre en veille prolongée » disponible.
 - Clone de travail `smooth/` recréé sur le portable (v0.6.0 + fusion, branche `fusion`, 2 commits) ; pas de Rust/MinGW
   sur le portable (tests et build par GitHub Actions).
+
+
+## 2026-12-29 14:45 — Mise à jour upstream v0.6.0 → v0.7.0 (veille automatique)
+- Diagnostic : v0.7.0 (très grosse version : 40 langues, Start réécrit, Hibernate natif, barres verticales, etc.) ;
+  conflits sur fr/it, util.rs, search.rs, menu.rs, app.rs, overlay.rs, home.rs, mod.rs, start.rs.
+- Résolution : Hibernate étant **natif en amont**, nos ajouts r3 (util.rs, state.rs, acts.rs, search.rs, menu.rs, 15
+  langues) sont abandonnés (fichiers pris côté v0.7.0). Fusion ré-adaptée sur 5 fichiers :
+  - `start.rs` : `base_width()`/`joined_width()`, `fused()` (recherche exclue, `start_at != Middle`, place suffisante),
+    `rest()` largeur/hauteur fusionnées, `draw()` coupe `home::W` et appelle `home::draw_in(ui, side, false)`.
+  - `home.rs` : `pub W`, `draw`→`draw_in(ui, area, scroll)`, `body`→`body_in(ui, area, max)` ; boucles Stash/Todo/
+    Lyrics/Notes limitées par `max` (Notes : `note_rows().take(max)`), `fit` dans `draw_in` quand `scroll == false`.
+  - `overlay.rs` : `grown_island` + `floating_from` (centre écran `ctx.w/2, ctx.h/2`) ; `place_of` branche Start
+    fusionné → `layout::popover` centré ; `refresh` `owner` utilise `grown_island`.
+  - `app.rs` : `music_card()` inclut `What::Start` ; `prepare(Start)` met à jour `day`/`now`.
+  - `mod.rs` : topics Start = sujets Home (avec SOUND) ; clé Start inclut `st.tab`.
+- `-Finalize -Tag v0.7.0` : **776 tests OK**, build local OK (exe GNU 3,96 Mo, 14:38). Base `v0.7.0`, commit fusion
+  `8eec200`. Rendus `apercus/v0.7.0-{start,home,search}.png` OK (deux colonnes / une colonne / résultats).
+- Outillage : `maj-fusion.ps1` règle `CARGO_TARGET_DIR=E:\smooth-fusion-build\target` quand la jonction existe (sinon
+  le test amont `stats::tests::this_process_is_found_with_what_it_uses` échoue à tort : `current_exe()` renvoie le
+  chemin C: de la jonction alors que Windows voit E:). Prochaine étape : publier (`-Publish`) → workflow → Release r4
+  attendue (`fusion-v0.7.0` ou `-rN`), puis installer sur ce PC.

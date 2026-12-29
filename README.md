@@ -13,7 +13,7 @@ ils ouvrent Home seule. Le reste de Smooth est inchangé.
 Le fichier s'appelle toujours `smooth.exe` : un clic et c'est téléchargé (ce lien pointe toujours sur la dernière
 version). Toutes les versions sont dans **[Releases](../../releases/latest)**.
 
-Aperçu : [panneau fusionné](apercus/v0.6.0-start.png) · [Home seule](apercus/v0.6.0-home.png) · [recherche](apercus/v0.6.0-search.png)
+Aperçu : [panneau fusionné](apercus/v0.7.0-start.png) · [Home seule](apercus/v0.7.0-home.png) · [recherche](apercus/v0.7.0-search.png)
 
 ## Installer / lancer
 

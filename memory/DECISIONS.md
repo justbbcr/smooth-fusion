@@ -63,3 +63,13 @@ musique / date) doit refaire comme de base, et le panneau fusionné doit s'ouvri
 - `.opencode/commands/maj-fusion.md` est versionné dans le dépôt public pour retrouver `/maj-fusion` après un clone ;
   `AGENTS.md` contient la procédure « Reprendre sur une autre machine avec OpenCode » (recréer `smooth/` depuis
   `fusion.patch` + `upstream-base.txt`).
+
+
+## 2026-12-29 — Mise à jour v0.7.0 : Hibernate natif, fusion adaptée aux tailles/positions de Start
+- Hibernate est fourni par l'amont depuis v0.7.0 : on retire nos ajouts r3 au lieu de les maintenir en double.
+- Start v0.7 a des tailles (Small/Normal/Large) et des positions (Pill/Button/Middle) : la fusion prend la largeur de
+  Start (selon la taille) + `home::W`, et reste centrée au-dessus de la barre (`layout::popover`) quel que soit
+  `floating_panels`. Choisir `start_at = Middle` désactive la fusion (Start amont seul, centré) pour ne pas perturber
+  le placement natif ; une recherche garde Start seul comme avant.
+- Sur ce PC (jonction `smooth\target` → E:), forcer `CARGO_TARGET_DIR` vers le chemin réel E: pour que le test amont
+  `stats::tests::this_process_is_found_with_what_it_uses` passe (sinon faux échec lié à `current_exe()`).
