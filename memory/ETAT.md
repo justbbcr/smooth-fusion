@@ -119,3 +119,10 @@
   le test amont `stats::tests::this_process_is_found_with_what_it_uses` échoue à tort : `current_exe()` renvoie le
   chemin C: de la jonction alors que Windows voit E:). Prochaine étape : publier (`-Publish`) → workflow → Release r4
   attendue (`fusion-v0.7.0` ou `-rN`), puis installer sur ce PC.
+- Publication : workflow run `52532684475` **succès** (29/12 13:44 UTC) → Release **`fusion-v0.7.0`** (latest) avec
+  `smooth.exe` (3,81 Mo, sha256 `E29551518650…`, ProductVersion 0.7.0) et `fusion.patch` (sha `F851160105BE…`).
+- Copie installée de ce PC mise à jour via `--install` depuis la Release r0.7.0 (exe 3,81 Mo, 14:44:45, même sha,
+  processus 4772 + 14940 depuis 14:44:48). Au premier lancement : fenêtre « nouveautés 0.7.0 » (fermée). Essai réel :
+  touche Windows → panneau fusionné **centré** (bords ~408..1508 sur 1920), deux colonnes, nouveaux éléments v0.7 OK
+  (icônes Épinglées, carte musique avec points de lecteurs, onglets, notifications groupées). Config inchangée
+  (`updates = false`, `floating_panels = true`, `start_at` par défaut = Pill).
