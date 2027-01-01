@@ -77,3 +77,10 @@ musique / date) doit refaire comme de base, et le panneau fusionné doit s'ouvri
 
 ## 2026-12-29 — v0.7.1 : mise à jour de routine
 - Version corrective sans impact sur la fusion (aucun fichier commun) : simple rebase, aucun changement de conception.
+
+
+## 2027-01-01 — v0.7.2 : Home flottant centré par l'amont, Stash hors liste défilante
+- On conserve la nouvelle logique amont `popover_middle` pour Home flottant ; notre branche Start fusionné centré reste
+  prioritaire pour Start. Les tests amont et les nôtres cohabitent.
+- Les boutons du Stash étant désormais dessinés par `draw_in` (hors zone qui défile), le mode fusion sans défilement
+  calcule simplement le nombre de lignes qui tiennent dans `list.h`.

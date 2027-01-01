@@ -1,7 +1,7 @@
 # Plan : fusionner Démarrer et le panneau central de Smooth
 
 ## But (pour l'IA qui reprend)
-Projet : https://github.com/fursonek/smooth (Rust, Windows 11, GPL-3.0), base = tag `v0.7.1`.
+Projet : https://github.com/fursonek/smooth (Rust, Windows 11, GPL-3.0), base = tag `v0.7.2`.
 Demande de Kam (précisée le 26/12/2026) : **seul le menu Démarrer porte la fusion**. Un clic sur le bouton
 Démarrer (la grille ⊞ de la barre) ou la touche Windows ouvre UN SEUL grand panneau **centré à l'écran** :
 à gauche le menu Démarrer (recherche, Pinned, Recent, All apps), à droite le panneau Home
@@ -32,6 +32,11 @@ elle-même ne change pas. Répondre à Kam en français, avec des mots simples.
       panneau flottant centré quel que soit `floating_panels`. 776 tests OK, build local OK (3,96 Mo), rendus v0.7.0 OK.
 - [x] **Mise à jour upstream v0.7.0 → v0.7.1 appliquée le 29/12/2026** : rebase propre, aucun fichier de la fusion touché
       en amont (correctifs notifications/Electron seulement). 777 tests OK, build local OK, rendus OK.
+- [x] **Mise à jour upstream v0.7.1 → v0.7.2 appliquée le 01/01/2027** (160+ correctifs, touche nos 5 fichiers) : conflits
+      résolus sur `overlay.rs` (on garde `popover_middle` amont pour Home flottant + notre branche Start fusionné centré ;
+      tests amont + nos tests) et `home.rs` (les boutons Stash sont désormais dessinés par `draw_in` hors liste →
+      `fit = list.h / row_height` sans `extra`). 914 tests locaux OK (hors 1 test DirectComposition sensible à la session),
+      build local OK (4,04 Mo), rendus OK.
 
 ## Suivi des mises à jour upstream
 Voir `AGENTS.md` (procédure complète) et `memory/INDEX.md`. En bref :

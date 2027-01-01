@@ -139,3 +139,11 @@
   jour, puis publication et installation sur le PC.
 - Publication : commit `8a704bf` → workflow run `52563035266` **succès** → Release `fusion-v0.7.1` (latest, exe 3,81 Mo
   sha `FE06E72A9868…`). Copie installée du PC fixe mise à jour via `--install` (processus 6520 + 11060).
+
+
+## 2027-01-01 (22:30) — Veille automatique : Smooth v0.7.2
+- Diagnostic : conflits sur overlay.rs et home.rs. Rapport `updates/v0.7.2-rapport.md`.
+- Fusion ré-appliquée : overlay (popover_middle amont + notre branche fusion + tests amont et nôtres), home (boutons Stash
+  hors liste → fit sans extra). Rebase `b18cf0d` sur v0.7.2, patch régénéré. Tests locaux : 914 OK sauf le test
+  DirectComposition `what_got_stuck_on_its_way_is_put_in_place` (environnement de session), build release local OK
+  (4,04 Mo), rendus OK. Docs/mémoire mises à jour, publication et installation sur le PC.

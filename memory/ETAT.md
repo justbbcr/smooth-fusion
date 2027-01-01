@@ -138,3 +138,22 @@
   `smooth.exe` (3,81 Mo, sha256 `FE06E72A9868…`, ProductVersion 0.7.1). Copie installée de ce PC mise à jour via
   `--install` (même sha, 17:31:29) ; 2 processus actifs (6520 + 11060 depuis 17:31:32). Le portable peut reprendre le
   même lien de téléchargement.
+
+
+## 2027-01-01 22:30 — Mise à jour upstream v0.7.1 → v0.7.2 (veille automatique)
+- v0.7.2 = 160+ correctifs (fenêtres/barre, Start/recherche, son/écran, pilule/presse-papiers, langues) ; touche nos 5
+  fichiers, conflits sur `overlay.rs` et `home.rs` uniquement.
+- Résolution :
+  - `overlay.rs` : branche amont `What::Home if floating_panels && !edge.upright() => layout::popover_middle(...)`
+    conservée, notre branche Start fusionné centré conservée aussi ; conflit de tests résolu en gardant le nouveau test
+    amont `centered_start_resize_keeps_its_top_center_anchored` + nos 2 tests. `popover_anchor` amont repris tel quel.
+  - `home.rs` : v0.7.2 sort les boutons « Tout afficher / Tout effacer » du Stash de la liste défilante (dessinés dans
+    `draw_in`, `list.cut_bottom(28)` + 6 supprimés avant). En mode fusion (`scroll == false`) : `fit = (list.h / row_height).floor()`
+    sans `extra`. `body_in` (take(max)) conservé.
+  - `app.rs`, `mod.rs`, `start.rs` : fusion automatique propre.
+- Rebase → commit `b18cf0d` sur v0.7.2 (`ab01cff`) ; `-Finalize` : patch régénéré (base `v0.7.2`).
+- Tests locaux : **914 OK** avec `--skip what_got_stuck_on_its_way_is_put_in_place` ; ce test DirectComposition
+  (`surface::tests::what_got_stuck_on_its_way_is_put_in_place`, nouveau en 0.7.2) échoue dans la session locale
+  (animations composites non traitées ici, sans rapport avec la fusion) — à confirmer dans GitHub Actions.
+- Build local OK (4,04 Mo, 22:30) ; rendus `start`/`home`/`search` OK. Publication à suivre (`-Publish`) → Release
+  attendue `fusion-v0.7.2`.

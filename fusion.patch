@@ -1,8 +1,8 @@
 diff --git a/crates/shell/src/app.rs b/crates/shell/src/app.rs
-index e4a0142..2b8d71a 100644
+index 47b98d2..cf54c12 100644
 --- a/crates/shell/src/app.rs
 +++ b/crates/shell/src/app.rs
-@@ -2177,7 +2177,7 @@ impl App {
+@@ -2369,7 +2369,7 @@ impl App {
      }
      /// Whether a panel with the music card is open.
      pub fn music_card(&self) -> bool {
@@ -11,7 +11,7 @@ index e4a0142..2b8d71a 100644
      }
      fn sings(&self) -> bool {
          let read = self.music_card() && self.st.tab == Tab::Lyrics;
-@@ -2780,6 +2780,8 @@ impl App {
+@@ -2999,6 +2999,8 @@ impl App {
          match w {
              What::Start => {
                  self.st.start_folder = None;
@@ -21,7 +21,7 @@ index e4a0142..2b8d71a 100644
                  (self.st.results, self.st.selected) = (vec![], 0);
                  self.st.can_hibernate = util::session::can_hibernate();
 diff --git a/crates/shell/src/overlay.rs b/crates/shell/src/overlay.rs
-index c4e9e15..32af351 100644
+index bb24ba1..7197b6e 100644
 --- a/crates/shell/src/overlay.rs
 +++ b/crates/shell/src/overlay.rs
 @@ -68,6 +68,16 @@ pub fn floats(st: &State, w: &What) -> bool {
@@ -41,16 +41,16 @@ index c4e9e15..32af351 100644
  /// The island that normally expands, even when the panel is set to float.
  pub fn panel_owner(w: &What) -> Option<Island> {
      match w {
-@@ -109,6 +119,8 @@ pub fn place_of(st: &State, sh: &Shared, ctx: Ctx, p: &Panel, apps: Option<Rect>
-         What::Menu(_) => layout::at(st, ctx, p.from.x, p.from.y, s),
+@@ -110,6 +120,8 @@ pub fn place_of(st: &State, sh: &Shared, ctx: Ctx, p: &Panel, apps: Option<Rect>
          // Magnified apps reach above the bar.
          What::Tip(_) => layout::above(st, ctx, p.from, s, if apps.is_some_and(|a| a.contains(p.from.cx(), p.from.cy())) { 19.0 } else { 9.0 }),
+         What::Home if st.cfg.bar.floating_panels && !st.cfg.bar.edge.upright() => layout::popover_middle(st, ctx, s),
 +        // The fused Start and Home panel opens centered above the bar, even when floating panels are off.
 +        w if matches!(w, What::Start) && views::start::fused(st, ctx) => layout::popover(st, ctx, floating_from(st, ctx, w, p.from), s),
          w if floats(st, w) => layout::popover(st, ctx, p.from, s),
          _ => layout::above(st, ctx, p.from, s, 10.0),
      }
-@@ -121,6 +133,15 @@ fn centred(st: &State, w: &What) -> bool {
+@@ -130,6 +142,15 @@ fn popover_anchor(st: &State, w: &What, grow: (f32, f32)) -> (f32, f32) {
  pub fn in_the_middle(w: &What) -> bool {
      matches!(w, What::Settings(_) | What::Welcome(_) | What::Switcher)
  }
@@ -66,7 +66,7 @@ index c4e9e15..32af351 100644
  
  /// Room around the bar for its shadow, for magnified apps and for the light where the pointer calls it.
  const REACH: f32 = 40.0;
-@@ -584,7 +605,7 @@ impl Overlay {
+@@ -598,7 +619,7 @@ impl Overlay {
          let (panel, menu, tip) = (mine(&shown.panel), mine(&shown.menu), mine(&shown.picker).or_else(|| mine(&shown.tip)));
          let card = self.card(st).map(|c| Panel { what: What::Note, monitor: self.m.id, from: layout::corner(st, self.ctx, c, views::size(st, &sh, self.ctx, &What::Note)) });
          // On a screen where its island is left out, a panel floats.
@@ -75,8 +75,8 @@ index c4e9e15..32af351 100644
          let grown = panel.as_ref().and_then(|p| Some((owner(&p.what)?, views::size(st, &sh, self.ctx, &p.what))));
          let edge = self.edge;
          let mut places = arrange(st, &sh, &mut self.ctx, panel.as_ref(), grown);
-@@ -1660,6 +1681,48 @@ mod tests {
-         }
+@@ -1725,6 +1746,48 @@ mod tests {
+         assert_eq!(popover_anchor(&st, &What::Start, grow), grow, "Start elsewhere keeps its anchor");
      }
      #[test]
 +    fn fused_start_opens_centered() {
@@ -125,7 +125,7 @@ index c4e9e15..32af351 100644
          let away = Scene { away: true, ..Default::default() };
          assert_eq!(Side::of(Scene { news: true, middle: true, ..Default::default() }), Side::Here);
 diff --git a/crates/shell/src/views/home.rs b/crates/shell/src/views/home.rs
-index d4e917d..b6b7650 100644
+index 05d2ff9..15590a9 100644
 --- a/crates/shell/src/views/home.rs
 +++ b/crates/shell/src/views/home.rs
 @@ -8,7 +8,7 @@ use smooth_core::i18n::{capital, pair, tr, weekday_short};
@@ -154,22 +154,21 @@ index d4e917d..b6b7650 100644
      let mut head = a.cut_top(50.0);
      a.cut_top(12.0);
      let set = head.cut_right(36.0);
-@@ -205,7 +211,13 @@ pub fn draw(ui: &mut Ui) {
+@@ -213,8 +219,12 @@ pub fn draw(ui: &mut Ui) {
+                 Tab::Notes => ui.empty(list, g::BELL, tr("No notifications"), tr("Enjoy the quiet")),
+                 Tab::Lyrics => no_words(ui, list),
              }
-         } else {
-             let extra = if on == Tab::Stash { 34.0 } else { 0.0 };
--            ui.out.body = Some((list, rows as f32 * row_height(on) + extra));
-+            if scroll {
-+                ui.out.body = Some((list, rows as f32 * row_height(on) + extra));
-+            } else {
-+                // No scrolling here: only what fits.
-+                let fit = ((list.h - extra) / row_height(on)).floor().max(0.0) as usize;
-+                body_in(ui, list, fit);
-+            }
+-        } else {
++        } else if scroll {
+             ui.out.body = Some((list, rows as f32 * row_height(on)));
++        } else {
++            // No scrolling here: only what fits (the buttons of the stash are already below the list).
++            let fit = (list.h / row_height(on)).floor().max(0.0) as usize;
++            body_in(ui, list, fit);
          }
      }
      if st.cfg.home.calendar {
-@@ -470,13 +482,17 @@ pub fn ago(st: &State, utc: i64) -> String {
+@@ -480,13 +490,17 @@ pub fn ago(st: &State, utc: i64) -> String {
  }
  
  pub fn body(ui: &mut Ui) {
@@ -189,8 +188,8 @@ index d4e917d..b6b7650 100644
                  let mut r = a.cut_top(h);
                  let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
                  let title = super::clips::title(i);
-@@ -505,7 +521,7 @@ pub fn body(ui: &mut Ui) {
-             ui.button(clear, None, tr("Clear everything"), Kind::Quiet, Act::StashClear);
+@@ -512,7 +526,7 @@ pub fn body(ui: &mut Ui) {
+             }
          }
          Tab::Todo => {
 -            for (i, t) in st.todos.iter().enumerate() {
@@ -198,7 +197,7 @@ index d4e917d..b6b7650 100644
                  let mut r = a.cut_top(h);
                  let hit = rect(r.x, r.y + 1.0, r.w, h - 2.0);
                  let s = ui.spot(hit, &t.text, 10.0, Act::TodoDone(i));
-@@ -526,7 +542,7 @@ pub fn body(ui: &mut Ui) {
+@@ -533,7 +547,7 @@ pub fn body(ui: &mut Ui) {
          Tab::Lyrics => {
              let now = st.line();
              let seek = st.track.as_ref().is_some_and(|t| t.can_seek);
@@ -207,7 +206,7 @@ index d4e917d..b6b7650 100644
                  let r = a.cut_top(h);
                  let words = if l.text.is_empty() { "♪" } else { &l.text };
                  if i == now.unwrap_or(0) {
-@@ -540,7 +556,7 @@ pub fn body(ui: &mut Ui) {
+@@ -547,7 +561,7 @@ pub fn body(ui: &mut Ui) {
              }
          }
          Tab::Notes => {
@@ -217,7 +216,7 @@ index d4e917d..b6b7650 100644
                  let n = rows.iter().filter(|r| r.open).count();
                  ui.plate(rect(a.x, a.y + first as f32 * h + 1.0, a.w, n as f32 * h - 2.0), 12.0, c.card);
 diff --git a/crates/shell/src/views/mod.rs b/crates/shell/src/views/mod.rs
-index 9bf5a62..d614ec3 100644
+index ad17140..90df28e 100644
 --- a/crates/shell/src/views/mod.rs
 +++ b/crates/shell/src/views/mod.rs
 @@ -110,7 +110,9 @@ pub fn topics(w: &What) -> u32 {
@@ -241,12 +240,12 @@ index 9bf5a62..d614ec3 100644
          What::Settings(_) if settings::finding(st) => ("settings".into(), "find".into()),
          What::Settings(p) => ("settings".into(), format!("{p:?}")),
 diff --git a/crates/shell/src/views/start.rs b/crates/shell/src/views/start.rs
-index 17ab992..b20dc6d 100644
+index 98affe9..d1e44aa 100644
 --- a/crates/shell/src/views/start.rs
 +++ b/crates/shell/src/views/start.rs
 @@ -81,6 +81,19 @@ pub fn letters(st: &State) -> Vec<(char, f32)> {
  fn searching(st: &State) -> bool {
-     !st.draft(Field::Search).trim().is_empty()
+     !st.query(Field::Search).trim().is_empty()
  }
 +/// The width of Start alone, for the chosen size.
 +fn base_width(st: &State) -> f32 {
