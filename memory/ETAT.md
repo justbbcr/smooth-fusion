@@ -157,3 +157,7 @@
   (animations composites non traitées ici, sans rapport avec la fusion) — à confirmer dans GitHub Actions.
 - Build local OK (4,04 Mo, 22:30) ; rendus `start`/`home`/`search` OK. Publication à suivre (`-Publish`) → Release
   attendue `fusion-v0.7.2`.
+- Publication : workflow run `53202647285` **succès** (01/01 21:38 UTC ; les tests GitHub Actions passent, y compris
+  `what_got_stuck_on_its_way_is_put_in_place` → l'échec local était bien lié à la session) → Release **`fusion-v0.7.2`**
+  (latest) avec `smooth.exe` (3,88 Mo, sha256 `4B94B92E3A9E…`, ProductVersion 0.7.2). Copie installée de ce PC mise à
+  jour via `--install` (même sha, 22:40:34) ; 2 processus actifs (4628 + 9508 depuis 22:40:37). Portable : même lien.
